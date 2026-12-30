@@ -1,0 +1,42 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Query purchases` in your private environment. Clear it after use.
+
+  Unified read-only buyer/procurement order list for 1688, Taobao, Weidian and POIZON; requires order:read, plan quota and the app's managed account or eligible retained legacy buyer authorization. New applications do not authorize a personal marketplace account. Use start_time/end_time (yyyy-MM-dd HH:mm:ss), time_type and timezone instead of vendor-specific time names. Default time_type=updated, timezone=Asia/Shanghai; created is supported for 1688, Weidian and POIZON. Both friendly bounds are required; conflicting field families return 400.
+
+  **Key scopes**  `order:read`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Example | Allowed values include `1688`, `taobao`, `weidian`, `poizon` |
+  | `customer_order_no` | array | Example | POIZON lookup by one identifier or a list of identifiers. |
+  | `start_created` | string | Example | Alias of start_time with time_type=created. 1688, Weidian and POIZON; must be paired with end_created. |
+  | `end_created` | string | Example | Creation-range alias, not supported for Taobao. |
+  | `page_no` | integer | Example | Unified 1-based page. Keep the same range while advancing pages. |
+  | `page_size` | integer | Example | Default 20 for 1688/Taobao/POIZON, 50 for Weidian. |
+
+  **Success**  `200` Taobao standard preserves existing vendor payload; other channels return the unified list.
+
+  [API guide](https://hiobuy.com/en/api-docs/order-detail) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/purchase/query
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "poizon",
+      "customer_order_no": [
+        "PO-123"
+      ],
+      "start_created": "2026-10-01 00:00:00",
+      "end_created": "2026-10-02 00:00:00",
+      "page_no": 1,
+      "page_size": 20
+    }
+examples: ./.resources/Query purchases.resources/examples
+order: 6000

@@ -1,0 +1,42 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Estimate freight for multiple items` in your private environment. Clear it after use.
+
+  Billable weight: **2** units.
+
+  **Key scopes**  `product:detail`
+
+  **Local values**  `mp_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Example | Allowed values include `taobao` |
+  | `mp_ids` | array | Example | Example: `list of 1` |
+  | `address` | object | Example | Example: `country, state, city` |
+
+  **Success**  `200` Success
+
+  [API guide](https://hiobuy.com/en/api-docs/products) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/freight/batch-mp
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "taobao",
+      "mp_ids": [
+        "{{mp_id}}"
+      ],
+      "address": {
+        "country": "CN",
+        "state": "Zhejiang",
+        "city": "Hangzhou"
+      }
+    }
+examples: ./.resources/Estimate freight for multiple items.resources/examples
+order: 5000

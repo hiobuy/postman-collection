@@ -1,0 +1,70 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/fulfillment/inbounds/create
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+    - key: Idempotency-Key
+      value: "{{idempotency_key}}"
+      description: Recommended for safe retries. Reusing a key with the same request replays the original result; reusing it with a different request returns 409.
+  body:
+    type: json
+    content: |-
+      {
+        "tracking_number": "{{tracking_number}}",
+        "carrier": "YTO",
+        "package_count": 1,
+        "total_value": 128.5,
+        "currency": "CNY",
+        "external_order_id": "{{external_order_id}}",
+        "supplier_order_id": "1688-xxx",
+        "remark": "fragile",
+        "sender": {
+          "name": "Zhang San",
+          "phone": "13800000000",
+          "country_code": "CN",
+          "province": "Zhejiang",
+          "city": "Hangzhou",
+          "district": "Yuhang",
+          "postcode": "310000",
+          "address": "…"
+        },
+        "items": [
+          {
+            "name": "Cotton T-Shirt",
+            "quantity": "2",
+            "unit_price": "64.25",
+            "currency": "CNY",
+            "hs_code": "610910",
+            "image_url": "https://example.com/t.jpg"
+          }
+        ],
+        "services": [
+          {
+            "service_code": "photo",
+            "quantity": 1
+          }
+        ]
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "package_id": "pkg_…",
+        "tracking_number": "YT1234567890",
+        "status": "pending_receive",
+        "package_count": 1,
+        "external_order_id": null,
+        "created_at": "2026-08-16T07:00:00.000Z",
+        "request_id": "req_…"
+      }
+order: 1000

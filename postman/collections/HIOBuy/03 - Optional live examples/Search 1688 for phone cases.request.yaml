@@ -1,5 +1,26 @@
 $kind: http-request
-description: Search 1688 for five matching products. Requires `product:search` and applicable channel access. Edit `keyword`, `page` and `page_size` to change the results. This live query can consume quota.
+description: |-
+  Search 1688 for five matching products. Requires `product:search` and applicable channel access. Edit `keyword`, `page` and `page_size` to change the results. This live query can consume quota.
+
+  Each `items[].id` is Taobao `mi_id`, POIZON `dwSpuId`, or 1688/Weidian `offerId`. Pass it to `/v1/products/detail` as `id`. Weidian additionally requires `user_id`.
+
+  **Key scopes**  `product:search`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `taobao`, `1688`, `weidian`, `poizon` |
+  | `keyword` | string | Required | Search phrase in a language supported by this marketplace. |
+  | `page` | integer | Example | Page number, starting at 1. |
+  | `page_size` | integer | Example | Maximum number of records to request per page. |
+  | `language` | string | Example | Language code for translated content. |
+
+  **Success**  `200` standard: StandardProductListResponse; upstream: unmodified vendor JSON in UpstreamApiResponse (no rating_start)
+
+  Response fields include `channel`, `keyword`, `page`, `page_size`, `total`, `request_id`, `seller_open_id`, `has_next`, `next_cursor`, `items`.
+
+  [API guide](https://hiobuy.com/en/api-docs/product-search) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
 url: https://api.hiobuy.com/v1/products/search
 method: POST
 headers:
@@ -25,4 +46,5 @@ scripts:
         pm.expect(data.error).to.be.undefined;
       });
     language: text/javascript
+examples: ./.resources/Search 1688 for phone cases.resources/examples
 order: 1000

@@ -1,0 +1,41 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `1688 order payment` in your private environment. Clear it after use.
+
+  Same as POST /v1/orders/pay with channel=1688. Body may omit channel.
+
+  **Key scopes**  `order:create`
+
+  **Local values**  `idempotency_key`, `order_id`
+
+  Use a fresh idempotency key for each logical operation. Reuse it only when retrying the same payload. Check the current state before retrying a payment.
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `order_id` | string | Required | 1688 tradeID (create order_id) |
+
+  **Success**  `200` Standard payment result or raw upstream envelope. Legacy compatibility only: the Taobao self-procurement behavior below is available only to existing eligible legacy customers, not new integrations. New applications use the configured HIOBuy-managed purchasing payment flow. In retained Taobao self procurement, standard success=true requires a follow-up order query to confirm payment. The official payment API is asynchronous submission: will_pay_purchase_order_ids lists submitted orders, not settled payments. code=0 does not prove settlement. Evaluate the target order's rejection/submission evidence; aggregate BATCH_PAY_ERROR alone does not prove that order failed. pending=true means payment is not yet confirmed by the Gateway; it is not an official Taobao queue/acceptance status. payment_status is success, pending, failed, or unknown. Do not initiate a new payment for pending/unknown; query order detail or reuse the same Idempotency-Key. payment_submission_status separates submitted, rejected, and unknown submission evidence from settlement. Legacy success without submission evidence remains unknown. Unconfirmed, timed-out, and stale Taobao self standard replays refresh order status without another payment. Confirmed results are persisted. payment_recovery.action is none, query_order, retry_with_new_key, or manual_review. After 15 minutes from the original attempt, unresolved keyed results become unknown/manual_review; this is a Gateway review threshold, not an upstream expiry or proof of failure. Start a new logical attempt only after correcting an explicit rejection and checking the order is still payable, or after manual confirmation that the earlier attempt ended without payment or deduction. An unpaid order alone is insufficient. Upstream format remains raw and is not verified by a follow-up query.
+
+  Response fields include `channel`, `order_id`, `success`, `pending`, `payment_status`, `payment_submission_status`, `payment_recovery`, `order_status`, `order_status_raw`, `upstream_request_id`.
+
+  [API guide](https://hiobuy.com/en/api-docs/order-pay) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/1688/pay
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+  - key: Idempotency-Key
+    value: "{{idempotency_key}}"
+    description: Optional, recommended for payment. Reuse the same key for retries of one payment attempt; a new key submits a new real payment. For 1688/Taobao warehouse procurement only, after an explicit HTTP 402 INSUFFICIENT_BALANCE rejection, a caller may retry the same key after topping up; the Gateway starts one new payment attempt with a distinct downstream key. Successful, processing and unknown outcomes are never reopened by this exception. Taobao self standard uncertain results, including transport-unknown or stale attempts, refresh order status read-only and persist confirmed success. Different parameters return 409. Do not automatically change keys for pending/unknown. Follow payment_recovery and verify marketplace payment records before any new attempt.
+body:
+  type: json
+  content: |-
+    {
+      "order_id": "{{order_id}}"
+    }
+examples: ./.resources/1688 order payment.resources/examples
+order: 6000

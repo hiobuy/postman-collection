@@ -1,0 +1,47 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Calculate freight for selected SKUs` in your private environment. Clear it after use.
+
+  1688 only. Calls com.alibaba.fenxiao.crossborder:product.freight.estimate-1 directly; the existing /freight/estimate route continues to use order preview.
+
+  **Key scopes**  `product:detail`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `1688` |
+  | `product_id` | string | Required | 1688 offerId, retained as an exact string. |
+  | `destination` | object | Required | Use the delivery region for this estimate. |
+  | `skus` | array | Required | Use spec_id and quantity for every variant. |
+
+  **Success**  `200` Standard template in CNY fen, or original upstream envelope in yuan
+
+  Response fields include `request_id`, `monetary_unit`, `freight_template`.
+
+  [API guide](https://hiobuy.com/en/api-docs/product-freight-template) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/freight/template
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "product_id": "111111111",
+      "destination": {
+        "province": "浙江省",
+        "city": "杭州市",
+        "district": "滨江区"
+      },
+      "skus": [
+        {
+          "spec_id": "b266e0726506185beaf205cbae88530d",
+          "quantity": 3
+        }
+      ]
+    }
+examples: ./.resources/Calculate freight for selected SKUs.resources/examples
+order: 9000

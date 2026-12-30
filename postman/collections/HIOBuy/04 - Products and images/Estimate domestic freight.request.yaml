@@ -1,0 +1,51 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Estimate domestic freight` in your private environment. Clear it after use.
+
+  Uses the same request body as `POST /v1/orders/preview` (`channel`, `receiver`, `lines`).
+  Internally calls order preview and returns **shipping only** (`freight` + per-seller breakdown).
+  More accurate than legacy province/city code freight APIs; supports **1688**, **taobao**, and **weidian**.
+  Weidian uses `vdian.open.order.confirmOrder` v1.2 and returns `preview_id` for later formal order creation.
+  Billable weight: **2** units. Order preview/create are separate zero-Unit operations; this freight estimate remains billable.
+
+  **Key scopes**  `product:detail`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `1688`, `taobao`, `weidian` |
+  | `receiver` | object | Required | Domestic inbound address (same as order preview) |
+  | `lines` | array | Required | Use the item ID, variant spec_id and quantity from a single seller. |
+
+  **Success**  `200` Shipping estimate in fen
+
+  [API guide](https://hiobuy.com/en/api-docs/product-advanced) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/freight/estimate
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "receiver": {
+        "name": "Lin",
+        "mobile": "13800000000",
+        "province": "Shanghai",
+        "city": "Shanghai",
+        "address": "88 Example Road",
+        "district": "Pudong"
+      },
+      "lines": [
+        {
+          "id": "712345678901",
+          "spec_id": "abc123",
+          "quantity": 2
+        }
+      ]
+    }
+examples: ./.resources/Estimate domestic freight.resources/examples
+order: 8000

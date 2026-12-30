@@ -1,0 +1,38 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ask/rfqs/{{rfq_id}}/attachments
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: image/png
+    - key: Idempotency-Key
+      value: "{{idempotency_key}}"
+      description: Use the same key and payload on retries. A changed payload returns 409.
+    - key: X-RFQ-Version
+      value: "{{rfq_version}}"
+      description: Current RFQ version for the binary mutation.
+    - key: X-Image-Filename
+      value: product.png
+      disabled: true
+      description: Percent-encoded display filename. PDF filenames are sanitized and limited to 120 characters including .pdf. Image filenames are limited to 128 decoded characters.
+  body:
+    type: file
+    content: {}
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Poll an AI job` in your private environment. Clear it after use.
+
+  Uses the independent per-App polling budget. Retry 429 using retry_after_seconds with jitter; it does not consume task creation RPM. All shops sharing an App share its poll budget. Prefer polling active tasks only, with backoff.
+
+  **Key scopes**  `product:translate`
+
+  **Local values**  `shop_domain`, `job_id`
+
+  **Success**  `200` Job status and output. Developer prepaid public V1 jobs terminate as failed/refunded after their attempt/deadline limit, or an unqueryable unknown supplier outcome. An authenticated poll may apply overdue termination once no active lease exists. See AiJob.status; merchant reconciliation policy is unchanged. output.url is available after image completion. Poll with the original App Key and X-Shop-Domain. Read /v1/ai/credits separately for a refreshed balance.
+
+  Response fields include `request_id`, `job`, `credits_balance`.
+
+  [API guide](https://hiobuy.com/en/api-docs/commerce-ai) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/ai/jobs/{{job_id}}
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+  - key: X-Shop-Domain
+    value: "{{shop_domain}}"
+    description: Billing account domain, not workspace_id or the Portal organization Workspace. Discover this App's prepaid account shop using GET /v1/ai/account with only its API Key, or copy the exact value from this App's HTTP example. Keep it identical on estimates, execution, polling and balance reads. A different domain selects a different account; it does not move the prepaid balance. Existing merchant integrations keep their own store domain.
+examples: ./.resources/Poll an AI job.resources/examples
+order: 8000

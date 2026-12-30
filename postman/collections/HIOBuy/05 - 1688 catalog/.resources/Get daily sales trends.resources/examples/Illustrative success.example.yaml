@@ -1,0 +1,46 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/products/daily-sales-trend
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "1688",
+        "product_id": "554456348334",
+        "start_date": "20260901",
+        "end_date": "20260903"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "1688",
+        "product_id": "554456348334",
+        "start_date": "20260901",
+        "end_date": "20260903",
+        "points": [
+          {
+            "date": "20260901",
+            "quantity": 100
+          },
+          {
+            "date": "20260902",
+            "quantity": 85
+          },
+          {
+            "date": "20260903",
+            "quantity": 92
+          }
+        ],
+        "request_id": "req_example"
+      }
+order: 1000

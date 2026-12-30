@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ai/credits/estimate
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+    - key: X-Shop-Domain
+      value: "{{shop_domain}}"
+      description: Billing account domain, not workspace_id or the Portal organization Workspace. Discover this App's prepaid account shop using GET /v1/ai/account with only its API Key, or copy the exact value from this App's HTTP example. Keep it identical on estimates, execution, polling and balance reads. A different domain selects a different account; it does not move the prepaid balance. Existing merchant integrations keep their own store domain.
+  body:
+    type: json
+    content: |-
+      {
+        "feature": "text.translate",
+        "texts": [
+          "夏季纯棉短袖T恤"
+        ],
+        "source_language": "zh",
+        "target_language": "en"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "request_id": "req_example",
+        "feature": "text.translate",
+        "count": 1,
+        "unit_credits": 1,
+        "credits_required": 1,
+        "credits_balance": 50,
+        "can_afford": true,
+        "credits_shortfall": 0
+      }
+order: 1000

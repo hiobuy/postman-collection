@@ -1,0 +1,35 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ask/conversations/{{conversation_id}}
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "external_app_id": "hiobuy:app_example",
+          "external_conversation_id": "customer-42-1688-673124809943-1",
+          "external_user_id": "customer-42",
+          "language": "en",
+          "context": {
+            "type": "product",
+            "product_url": "https://detail.1688.com/offer/673124809943.html",
+            "product_id": "673124809943",
+            "product_title": "Knitted shoulder bag"
+          },
+          "target_language": "en",
+          "status": "pending",
+          "last_message_at": null,
+          "created_at": "2026-11-13T13:00:00.000Z",
+          "updated_at": "2026-11-13T13:00:00.000Z"
+        }
+      }
+order: 1000

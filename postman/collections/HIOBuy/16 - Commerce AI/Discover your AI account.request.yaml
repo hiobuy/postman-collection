@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Discover your AI account` in your private environment. Clear it after use.
+
+  Save the shop field as shop_domain in your private environment. Rediscover it after changing the key.
+
+  Server-side API Key only; requires product:translate and current App AI access. No X-Shop-Domain, App ID or Workspace ID is needed; supplied account selectors do not change the result. Returns the unique audited Developer Center prepaid account for the authenticated App, never a merchant integration account. Read-only: does not create accounts, grant or consume Credits, or call providers. Zero balance is valid. Uses the shared App metadata RPM bucket. Live AI rejects test keys with 403 AI_TEST_KEY_NOT_ALLOWED.
+
+  **Key scopes**  `product:translate`
+
+  **Success**  `200` Unique active prepaid account; balance is a snapshot
+
+  Response fields include `request_id`, `workspace_id`, `shop`, `account_type`, `status`, `currency`, `credits_balance`, `gift_credits_balance`, `paid_credits_balance`, `gift_expires_at`.
+
+  [API guide](https://hiobuy.com/en/api-docs/commerce-ai) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/ai/account
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Discover your AI account.resources/examples
+order: 1000

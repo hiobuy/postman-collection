@@ -1,0 +1,19 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Get a package` in your private environment. Clear it after use.
+
+  Package detail.
+
+  **Key scopes**  `warehouse:read`
+
+  **Local values**  `package_id`
+
+  **Success**  `200` Full package detail
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-packages) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/packages/{{package_id}}
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Get a package.resources/examples
+order: 4000

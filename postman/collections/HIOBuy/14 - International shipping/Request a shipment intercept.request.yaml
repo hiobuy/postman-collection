@@ -1,0 +1,34 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Request a shipment intercept` in your private environment. Clear it after use.
+
+  Ask the warehouse to stop a shipment that has entered outbound (WAIT_SHIP / SHIPPED). The independent interception.status progresses through REQUESTED, PROCESSING, and INTERCEPTED or FAILED; it does not replace or overwrite the shipment lifecycle status. Warehouse upstream is POST …/shipments/set-exceptional with `{ shipment_id, reason, remark }`. reason is a fixed CODE; remark is required when reason is OTHER.
+
+  **Key scopes**  `shipment:create`
+
+  **Local values**  `shipment_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `reason` | string | Required | Allowed values include `CUSTOMER_REQUEST`, `ADDRESS_ISSUE`, `ORDER_CHANGE`, `PAYMENT_ISSUE`, `COMPLIANCE_ISSUE` |
+  | `remark` | string | Example | Short note to accompany this operation. |
+
+  **Success**  `200` Interception requested (status REQUESTED)
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-shipments) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/shipments/{{shipment_id}}/intercept
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "reason": "CUSTOMER_REQUEST",
+      "remark": "Customer requested to stop the shipment before dispatch."
+    }
+examples: ./.resources/Request a shipment intercept.resources/examples
+order: 11000

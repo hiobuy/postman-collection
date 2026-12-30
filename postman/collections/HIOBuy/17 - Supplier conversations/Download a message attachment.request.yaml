@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Download a message attachment` in your private environment. Clear it after use.
+
+  Production HIOBuy API Key only; scope supplier_inquiry:read. HIOBuy administration enables the App and provisions its V2 binding. The App is derived from the Key: omit external_app_id and never send X-External-App-Id or HIOAsk credentials. All calls belong on your backend; enforce your own end-user ownership. Read protected content using the HIOBuy Bearer Key through this Gateway; no App header or public bucket URL. Static images are available with image permission; video upload remains disabled. Previously retained MP4 content keeps its compatibility range behavior. ?download=1 requests a download.
+
+  **Key scopes**  `supplier_inquiry:read`
+
+  **Local values**  `attachment_id`
+
+  **Success**  `200` Authorized protected bytes; no-store, nosniff, sandbox CSP. Previously retained MP4 supports a single byte range. · `206` Partial authorized MP4 content; Content-Range and Accept-Ranges are returned.
+
+  [API guide](https://hiobuy.com/en/api-docs/supplier-inquiry) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/ask/attachments/{{attachment_id}}/content
+method: GET
+headers:
+  - key: Accept
+    value: "*/*"
+  - key: Range
+    value: bytes=0-1023
+    disabled: true
+    description: "MP4 only: one bytes=start-end, start-, or -suffix range. Authorization is checked first."
+queryParams:
+  - key: download
+    value: ""
+    disabled: true
+    description: Optional filter.
+examples: ./.resources/Download a message attachment.resources/examples
+order: 8000

@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `List quotation versions` in your private environment. Clear it after use.
+
+  Use a server-side HIOBuy production API Key with rfq:read. HIOBuy derives the App from the Key. HIOBuy grants RFQ scopes by invitation in the App admin settings. RFQ access also requires HIOAsk App opt-in.
+
+  **Key scopes**  `rfq:read`
+
+  **Local values**  `rfq_id`
+
+  **Success**  `200` Success
+
+  Response fields include `data`.
+
+  [API guide](https://hiobuy.com/en/api-docs/rfq) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/ask/rfqs/{{rfq_id}}/quotations
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/List quotation versions.resources/examples
+order: 8000

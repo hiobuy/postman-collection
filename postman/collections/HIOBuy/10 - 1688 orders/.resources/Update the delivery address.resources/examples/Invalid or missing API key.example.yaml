@@ -1,0 +1,46 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/orders/address/update
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "order_id": "{{order_id}}",
+        "receive_address": {
+          "address_id": "{{address_id}}",
+          "full_name": "Lin",
+          "mobile": "13800000000",
+          "phone": "057100000000",
+          "post_code": "310000",
+          "province_text": "Zhejiang",
+          "province_code": "330000",
+          "city_text": "Hangzhou",
+          "city_code": "330100",
+          "area_text": "Binjiang",
+          "area_code": "330108",
+          "town_text": "{{town}}",
+          "town_code": "{{town_code}}",
+          "address": "88 Example Road",
+          "district_code": "330108"
+        }
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

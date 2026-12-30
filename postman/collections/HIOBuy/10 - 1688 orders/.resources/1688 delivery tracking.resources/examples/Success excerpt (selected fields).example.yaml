@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/orders/1688/logistics/trace
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "order_id": "{{order_id}}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "1688",
+        "order_id": "1234567890",
+        "request_id": "req_example",
+        "packages": []
+      }
+order: 1000

@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/products/top-keywords
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "1688",
+        "category_id": "67"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

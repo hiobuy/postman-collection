@@ -1,0 +1,47 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `1688 order preview` in your private environment. Clear it after use.
+
+  Same body as `POST /v1/orders/preview` (`channel` omitted). Warehouse procurement uses undiscounted standard quotes only; upstream format returns WAREHOUSE_PREVIEW_STANDARD_ONLY. API Units: **0**. Preview/create, including the 1688, Taobao, and POIZON channel shortcuts, do not consume subscription quota or traffic packs and remain callable when API Unit balance is exhausted. API key, scope, subscription/channel access, procurement eligibility and rate limits still apply. This does not waive order charges or procurement fees.
+
+  **Key scopes**  `order:create`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `receiver` | object | Required | Domestic inbound / warehouse address. Same shape for 1688, Taobao, and Weidian. |
+  | `lines` | array | Required | Use the item ID, variant spec_id and quantity from a single seller. |
+
+  **Success**  `200` standard: normalized StandardOrderPreviewResult; upstream: raw vendor status in UpstreamApiResponse
+
+  Response fields include `channel`, `success`, `preview_id`, `total`, `unavailable_lines`, `sellers`, `trade_types`, `pay_channels`, `promotions`, `code`.
+
+  [API guide](https://hiobuy.com/en/api-docs/order-preview) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/1688/preview
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "receiver": {
+        "name": "Lin",
+        "mobile": "13800000000",
+        "province": "Shanghai",
+        "city": "Shanghai",
+        "address": "88 Example Road",
+        "district": "Pudong"
+      },
+      "lines": [
+        {
+          "id": "712345678901",
+          "spec_id": "abc123",
+          "quantity": 2
+        }
+      ]
+    }
+examples: ./.resources/1688 order preview.resources/examples
+order: 1000

@@ -1,0 +1,62 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/fulfillment/packages/{{package_id}}
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "pkg_01K2ABCDEF1234567890",
+        "status": "RECEIVED",
+        "archived": false,
+        "external_order_id": "KR-20260816-001",
+        "supplier_order_id": "1688-987654321",
+        "tracking_number": "SF123456789012",
+        "carrier": "SF Express",
+        "warehouse": {
+          "weight": {
+            "value": 2.35,
+            "unit": "kg"
+          },
+          "dimensions": {
+            "length": 42,
+            "width": 30,
+            "height": 18,
+            "unit": "cm"
+          }
+        },
+        "attributes": {
+          "goods_type": "GENERAL",
+          "tags": [
+            "GENERAL_GOODS"
+          ]
+        },
+        "condition": {
+          "status": "NORMAL",
+          "has_exception": false
+        },
+        "item_summary": {
+          "item_count": 2,
+          "total_quantity": 20
+        },
+        "service_summary": {
+          "total": 2,
+          "pending": 0,
+          "processing": 0,
+          "completed": 2
+        },
+        "shipment": {
+          "shipment_id": null
+        },
+        "created_at": "2026-08-16T07:40:00Z",
+        "received_at": "2026-08-16T08:05:00Z",
+        "updated_at": "2026-08-16T09:30:00Z"
+      }
+order: 1000

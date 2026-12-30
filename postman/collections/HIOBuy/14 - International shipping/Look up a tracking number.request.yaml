@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Look up a tracking number` in your private environment. Clear it after use.
+
+  Use the shipment serial number in the sn query parameter.
+
+  Looks up international carrier scan events using a logistics number (logistics_sn), warehouse order number (order_sn), or developer-supplied external shipment number (client_order_sn). timeline events contain required code, status, title, occurred_at, and details fields and are returned newest first. Event code and status are stable; title may be localized. The sn value is forwarded unchanged and the warehouse determines its type. Requires the tracking:read scope.
+
+  **Key scopes**  `tracking:read`
+
+  **Local values**  `shipment_sn`
+
+  **Success**  `200` Shipment tracking (detail-aligned subset)
+
+  Response fields include `status`, `interception`, `timeline`.
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-tracking) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/tracking?sn={{shipment_sn}}&language=en
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: sn
+    value: "{{shipment_sn}}"
+    description: Logistics number, warehouse order number, or developer-supplied external shipment number.
+  - key: language
+    value: en
+    description: Display language for localized labels (default en)
+examples: ./.resources/Look up a tracking number.resources/examples
+order: 9000

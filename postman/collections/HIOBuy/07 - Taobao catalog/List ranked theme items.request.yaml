@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `List ranked theme items` in your private environment. Clear it after use.
+
+  Taobao theme ranking items (/traffic/theme/getThemeDetail).
+
+  **Key scopes**  `product:search`
+
+  **Local values**  `theme_dim_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Example | Allowed values include `taobao` |
+  | `theme_dim_id` | string | Example | Example: `{{theme_dim_id}}` |
+  | `scroll_size` | number | Example | Example: `10` |
+
+  **Success**  `200` Success
+
+  [API guide](https://hiobuy.com/en/api-docs/products) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/themes/items
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "taobao",
+      "theme_dim_id": "{{theme_dim_id}}",
+      "scroll_size": 10
+    }
+examples: ./.resources/List ranked theme items.resources/examples
+order: 3000

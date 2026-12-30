@@ -1,0 +1,33 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `List value-added services` in your private environment. Clear it after use.
+
+  List warehouse value-added services catalog.
+
+  **Key scopes**  `warehouse:read`
+
+  **Success**  `200` VAS catalog
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-value-added-services) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/value-added-services?language=en
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: language
+    value: en
+    description: Display language for localized labels (default en)
+  - key: stage
+    value: ""
+    disabled: true
+    description: Optional filter.
+  - key: category
+    value: ""
+    disabled: true
+    description: Optional filter.
+  - key: status
+    value: ""
+    disabled: true
+    description: Optional filter.
+examples: ./.resources/List value-added services.resources/examples
+order: 9000

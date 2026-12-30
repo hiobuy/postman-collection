@@ -1,0 +1,47 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Taobao order preview` in your private environment. Clear it after use.
+
+  Same body as `POST /v1/orders/preview` with channel=taobao. Preview accepts detail product.id/mi_id + selected variants[].sku_id as spec_id and returns the resolved mpId/mpSkuId pair in sellers[].lines[].offer_id/spec_id. Unit prices and line subtotals are CNY fen when returned; catalog SKU prices are yuan. Warehouse procurement uses undiscounted standard quotes only; upstream format returns WAREHOUSE_PREVIEW_STANDARD_ONLY. API Units: **0**. Preview/create, including the 1688, Taobao, and POIZON channel shortcuts, do not consume subscription quota or traffic packs and remain callable when API Unit balance is exhausted.
+
+  **Key scopes**  `order:create`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `receiver` | object | Required | Domestic inbound / warehouse address. Same shape for 1688, Taobao, and Weidian. |
+  | `lines` | array | Required | Use the item ID, variant spec_id and quantity from a single seller. |
+
+  **Success**  `200` standard: normalized StandardOrderPreviewResult; upstream: raw vendor status in UpstreamApiResponse
+
+  Response fields include `channel`, `success`, `preview_id`, `total`, `unavailable_lines`, `sellers`, `trade_types`, `pay_channels`, `promotions`, `code`.
+
+  [API guide](https://hiobuy.com/en/api-docs/order-preview) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/taobao/preview
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "receiver": {
+        "name": "Lin",
+        "mobile": "13800000000",
+        "province": "Shanghai",
+        "city": "Shanghai",
+        "address": "88 Example Road",
+        "district": "Pudong"
+      },
+      "lines": [
+        {
+          "id": "mi_example",
+          "spec_id": "54121",
+          "quantity": 1
+        }
+      ]
+    }
+examples: ./.resources/Taobao order preview.resources/examples
+order: 1000

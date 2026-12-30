@@ -1,0 +1,63 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ai/text/translate
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+    - key: X-Shop-Domain
+      value: "{{shop_domain}}"
+      description: Billing account domain, not workspace_id or the Portal organization Workspace. Discover this App's prepaid account shop using GET /v1/ai/account with only its API Key, or copy the exact value from this App's HTTP example. Keep it identical on estimates, execution, polling and balance reads. A different domain selects a different account; it does not move the prepaid balance. Existing merchant integrations keep their own store domain.
+    - key: X-Idempotency-Key
+      value: "{{idempotency_key}}"
+      description: Use a stable key for one processing intent. Same key and request replay the durable operation without another provider call or charge; a changed payload returns 409. A new intent needs a new key.
+  body:
+    type: json
+    content: |-
+      {
+        "texts": [
+          "夏季纯棉短袖T恤",
+          "白色",
+          "加大码"
+        ],
+        "source_language": "zh",
+        "target_language": "en",
+        "scene": "e-commerce-title"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "request_id": "req_example",
+        "workspace_id": "aiw_example",
+        "shop": "app-0123456789abcdef01234567.ai.hiobuy.invalid",
+        "credits_balance": 49,
+        "job_id": "job_example",
+        "credits_used": 1,
+        "character_count": 13,
+        "translations": [
+          {
+            "translated_text": "Summer cotton T-shirt",
+            "detected_language": "zh",
+            "characters": 8
+          },
+          {
+            "translated_text": "White",
+            "detected_language": "zh",
+            "characters": 2
+          },
+          {
+            "translated_text": "Extra large",
+            "detected_language": "zh",
+            "characters": 3
+          }
+        ]
+      }
+order: 1000

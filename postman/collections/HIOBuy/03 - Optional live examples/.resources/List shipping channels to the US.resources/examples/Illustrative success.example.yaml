@@ -1,0 +1,228 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/fulfillment/shipping/channels?country_code=US
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    country_code: US
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "items": [
+          {
+            "code": "US-SEA",
+            "name": "US Ocean",
+            "description": "General cargo line",
+            "status": "ACTIVE",
+            "tags": [
+              "GREAT_VALUE"
+            ],
+            "warehouse": {
+              "code": "SZ",
+              "name": "Shenzhen Warehouse"
+            },
+            "capabilities": {
+              "delivery_methods": [
+                "DOOR_DELIVERY"
+              ],
+              "multi_package_supported": true,
+              "tracking_supported": true,
+              "shipping_label_supported": false
+            },
+            "requirements": {
+              "weight": "REQUIRED",
+              "dimensions": "CONDITIONAL",
+              "postal_code": "OPTIONAL",
+              "declared_value": "OPTIONAL",
+              "customs_code": "OPTIONAL",
+              "personal_customs_code": "OPTIONAL",
+              "recipient_identity": "OPTIONAL"
+            },
+            "attribute_matching": {
+              "mode": "ANY_OF",
+              "accepted_attributes": [
+                {
+                  "code": "GENERAL",
+                  "name": "General cargo"
+                }
+              ],
+              "unsupported_attributes": [
+                {
+                  "code": "SENSITIVE",
+                  "name": "Sensitive cargo"
+                }
+              ]
+            },
+            "billing": {
+              "basis": "WEIGHT",
+              "calculation_model": "FIRST_NEXT_WEIGHT",
+              "quantity_unit": "KG",
+              "supported_range": {
+                "minimum": {
+                  "value": 0.5,
+                  "unit": "KG"
+                },
+                "maximum": {
+                  "value": 30,
+                  "unit": "KG"
+                },
+                "out_of_range_behavior": "UNAVAILABLE"
+              },
+              "minimum": {
+                "value": 0.5,
+                "unit": "KG",
+                "ceil_to_minimum": true
+              },
+              "rounding": {
+                "single_package_step": {
+                  "value": 0.5,
+                  "unit": "KG"
+                },
+                "multi_package_step": {
+                  "value": 0.5,
+                  "unit": "KG"
+                },
+                "ignore_below": {
+                  "value": 0.05,
+                  "unit": "KG"
+                }
+              },
+              "multi_package": {
+                "mode": "PER_BOX",
+                "calculation_scope": "PER_PACKAGE",
+                "aggregation": "SUM_PACKAGE_CHARGES",
+                "minimum_per_package": {
+                  "value": 0.5,
+                  "unit": "KG"
+                },
+                "minimum_total": {
+                  "value": 0,
+                  "unit": "KG"
+                }
+              },
+              "volumetric_weight": {
+                "enabled": true,
+                "divisor": 6000,
+                "average_with_actual": false,
+                "exemption": null
+              },
+              "overweight_warning": {
+                "enabled": false,
+                "threshold": {
+                  "value": 0,
+                  "unit": "KG"
+                },
+                "notice": null
+              }
+            },
+            "rule_summary": {
+              "aggregation": "SUM_ALL",
+              "cap": null,
+              "has_surcharges": true,
+              "has_order_restrictions": false,
+              "has_dispatch_restrictions": true,
+              "evaluated_by_quote": true
+            },
+            "regions": [
+              {
+                "code": "US-WEST",
+                "name": "US West",
+                "status": "ACTIVE",
+                "match_type": "COUNTRY_REGION",
+                "countries": [
+                  "US"
+                ],
+                "postal_code_required": false,
+                "reference_transit_time": {
+                  "text": "15-18 business days",
+                  "min_business_days": 15,
+                  "max_business_days": 18
+                },
+                "areas": []
+              }
+            ],
+            "value_added_services": [
+              {
+                "code": "LINE_FUEL",
+                "name": "Fuel surcharge",
+                "request_mode": "MANDATORY",
+                "pricing_type": "CALCULATED",
+                "pricing_scope": "REGION",
+                "pricing_basis": "BASE_FREIGHT_PERCENT",
+                "region_prices": [
+                  {
+                    "region_code": "US-WEST",
+                    "value": 10,
+                    "value_unit": "PERCENT",
+                    "fixed_charge": {
+                      "amount": 200,
+                      "currency": "CNY"
+                    }
+                  }
+                ],
+                "final_quote_required": true,
+                "may_be_adjusted": true
+              }
+            ],
+            "rate_cards": [
+              {
+                "region_code": "US-WEST",
+                "billing_basis": "WEIGHT",
+                "calculation_model": "FIRST_NEXT_WEIGHT",
+                "quantity_unit": "KG",
+                "currency": "CNY",
+                "reference_only": true,
+                "price_rows": [
+                  {
+                    "type": "FIRST_WEIGHT",
+                    "pricing_basis": "WEIGHT",
+                    "range": {
+                      "minimum": 0.5,
+                      "maximum": 0.5,
+                      "unit": "KG",
+                      "minimum_inclusive": true,
+                      "maximum_inclusive": false
+                    },
+                    "first_quantity": {
+                      "value": 0,
+                      "unit": "KG"
+                    },
+                    "step": {
+                      "value": 0,
+                      "unit": "KG"
+                    },
+                    "charge": {
+                      "amount": 8000,
+                      "currency": "CNY"
+                    }
+                  }
+                ]
+              }
+            ],
+            "service_policy": {
+              "warehouse_may_add_services": true,
+              "warehouse_may_remove_services": true,
+              "prices_may_change_after_inspection": true
+            },
+            "final_quote_required": true,
+            "config_updated_at": "2026-09-07T08:00:00Z"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "page_size": 20,
+          "total": 1,
+          "has_more": false
+        },
+        "monetary_unit": "CNY_minor",
+        "generated_at": "2026-09-07T09:00:00Z",
+        "request_id": "req_xxx"
+      }
+order: 1000

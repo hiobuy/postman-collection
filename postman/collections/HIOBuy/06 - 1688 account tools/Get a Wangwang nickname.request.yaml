@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Get a Wangwang nickname` in your private environment. Clear it after use.
+
+  Manual Wangwang launch only; do not batch or display nick as plain PII. Requires app-scoped 1688 channel access, managed by HIOBuy for new integrations; personal OAuth applies only to eligible legacy accounts.
+
+  **Key scopes**  `order:read`
+
+  **Local values**  `open_uid`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `open_uid` | string | Required | 1688 openUid |
+
+  **Success**  `200` wangwang_nick to invoke Wangwang for open_uid
+
+  [API guide](https://hiobuy.com/en/api-docs/products) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/accounts/openuid/wangwang-nick
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "open_uid": "{{open_uid}}"
+    }
+examples: ./.resources/Get a Wangwang nickname.resources/examples
+order: 2000

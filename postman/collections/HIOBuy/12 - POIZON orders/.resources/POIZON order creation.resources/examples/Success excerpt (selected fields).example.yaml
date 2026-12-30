@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/orders/poizon/create
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+    Idempotency-Key: "{{idempotency_key}}"
+  body:
+    type: json
+    content: |-
+      {
+        "receiver": {
+          "name": "Lin",
+          "mobile": "13800000000",
+          "province": "Shanghai",
+          "city": "Shanghai",
+          "address": "88 Example Road"
+        },
+        "lines": [
+          {
+            "id": "81293",
+            "spec_id": "91024",
+            "quantity": 1
+          }
+        ]
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "poizon",
+        "order_id": "1234567890",
+        "request_id": "req_example",
+        "success": true
+      }
+order: 1000

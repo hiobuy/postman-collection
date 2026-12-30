@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Find an order by ID` in your private environment. Clear it after use.
+
+  For a lookup by your own reference, replace order_id with external_order_id and keep channel. Do not send both IDs.
+
+  Provide order_id, external_order_id, or both. When querying by external_order_id, Gateway resolves the app's order record (returns 409 AMBIGUOUS_EXTERNAL_ORDER_ID if multiple orders share the same external_order_id for the channel). Manual orders support standard format only, use the warehouse record and expose seller, platform, line references, payment_status and its frozen fee breakdown. For channel=poizon, use the warehouse order_id or, for self procurement, customerOrderNo (standard also accepts distOrderNo). Unified detail for one order. 1688: `alibaba.trade.get.buyerView`. Taobao: `/purchase/orders/query` by `purchase_id`.
+
+  **Key scopes**  `order:read`
+
+  **Local values**  `order_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `1688`, `taobao`, `weidian`, `poizon`, `manual` |
+  | `order_id` | string | Example | Order identifier returned by creation or lookup. |
+
+  **Success**  `200` standard: unified HIOBuy model; upstream: UpstreamApiResponse with vendor JSON
+
+  [API guide](https://hiobuy.com/en/api-docs/order-detail) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/detail
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "order_id": "{{order_id}}"
+    }
+examples: ./.resources/Find an order by ID.resources/examples
+order: 4000

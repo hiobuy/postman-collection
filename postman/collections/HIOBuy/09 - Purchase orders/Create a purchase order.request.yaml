@@ -1,0 +1,58 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Create a purchase order` in your private environment. Clear it after use.
+
+  This creates a real order. Replace the receiver and all preview lines. Save the external ID so you can check an uncertain result.
+
+  Unified create: same **`receiver`** + **`lines`** field structure as preview, plus optional external order id and buyer message. Taobao ID values may change during preview.
+
+  **Key scopes**  `order:create`
+
+  **Local values**  `idempotency_key`, `external_order_id`
+
+  Use a fresh idempotency key for each logical operation. Reuse it only when retrying the same payload. Check the current state before retrying a payment.
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `1688`, `taobao` |
+  | `receiver` | object | Required | Domestic inbound / warehouse address. Same shape for 1688, Taobao, and Weidian. |
+  | `lines` | array | Required | Same field structure as preview; Taobao warehouse create uses the resolved mpId/mpSkuId pair from the successful preview response, not an assumption that original ID values are unchanged. |
+  | `external_order_id` | string | Example | External order ref — 1688 outOrderId / Taobao seller_order_number |
+
+  **Success**  `201` standard: unified HIOBuy model; upstream: UpstreamApiResponse with vendor JSON. HIOBuy Fulfillment (warehouse), successful standard create: when order_id is missing, null or blank and order_sn is a non-empty string, order_id equals order_sn. The original order_sn and any existing non-empty order_id are preserved. Upstream-format payloads are unchanged.
+
+  Response fields include `order_id`, `order_sn`.
+
+  [API guide](https://hiobuy.com/en/api-docs/order-create) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/create
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Idempotency-Key: "{{idempotency_key}}"
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "receiver": {
+        "name": "Lin",
+        "mobile": "13800000000",
+        "province": "Shanghai",
+        "city": "Shanghai",
+        "address": "88 Example Road",
+        "district": "Pudong"
+      },
+      "lines": [
+        {
+          "id": "712345678901",
+          "spec_id": "abc123",
+          "quantity": 2
+        }
+      ],
+      "external_order_id": "{{external_order_id}}"
+    }
+examples: ./.resources/Create a purchase order.resources/examples
+order: 2000

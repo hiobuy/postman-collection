@@ -1,0 +1,41 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `1688 order cancellation` in your private environment. Clear it after use.
+
+  Same as POST /v1/orders/cancel with channel=1688. Body may omit channel.
+
+  **Key scopes**  `order:create`
+
+  **Local values**  `idempotency_key`, `order_id`
+
+  Use a fresh idempotency key for each logical operation. Reuse it only when retrying the same payload. Check the current state before retrying a payment.
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `order_id` | string | Required | 1688 tradeID |
+  | `cancel_reason` | string | Required | Allowed values include `buyerCancel`, `sellerGoodsLack`, `other` |
+
+  **Success**  `200` standard: unified HIOBuy model; upstream: UpstreamApiResponse with vendor JSON
+
+  [API guide](https://hiobuy.com/en/api-docs/order-cancel) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/1688/cancel
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+  - key: Idempotency-Key
+    value: "{{idempotency_key}}"
+    description: Recommended for cancellation. Use a new key for each logical cancellation and reuse it for retries. Same key + same request replays the stored response; different parameters return 409. If the upstream result is uncertain, check order status before taking further action.
+body:
+  type: json
+  content: |-
+    {
+      "order_id": "{{order_id}}",
+      "cancel_reason": "buyerCancel"
+    }
+examples: ./.resources/1688 order cancellation.resources/examples
+order: 7000

@@ -1,0 +1,48 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/products/top-list
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "1688",
+        "rank_id": "1111",
+        "rank_type": "complex",
+        "limit": 10
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "1688",
+        "rank_id": "1111",
+        "rank_name": "Overall ranking",
+        "rank_type": "complex",
+        "language": "en",
+        "items": [
+          {
+            "item_id": "1234567890",
+            "title": "Example product",
+            "translate_title": "Example product",
+            "image_url": "https://example.com/product.jpg",
+            "sort": 1,
+            "service_list": [
+              "sendGoods48H"
+            ],
+            "buyer_num": 120,
+            "sold_out": 800,
+            "goods_score": "4.8"
+          }
+        ],
+        "request_id": "req_example"
+      }
+order: 1000

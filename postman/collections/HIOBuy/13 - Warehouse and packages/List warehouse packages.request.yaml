@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `List warehouse packages` in your private environment. Clear it after use.
+
+  List warehouse packages.
+
+  **Key scopes**  `warehouse:read`
+
+  **Success**  `200` Lightweight package list
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-packages) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/packages?page=1&page_size=10
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: status
+    value: ""
+    disabled: true
+    description: Comma-separated or repeated Package Status CODEs
+  - key: tracking_number
+    value: ""
+    disabled: true
+    description: Optional filter.
+  - key: page
+    value: "1"
+    description: Optional filter.
+  - key: page_size
+    value: "10"
+    description: Optional filter.
+examples: ./.resources/List warehouse packages.resources/examples
+order: 3000

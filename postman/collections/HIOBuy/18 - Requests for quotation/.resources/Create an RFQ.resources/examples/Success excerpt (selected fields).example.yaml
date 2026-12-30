@@ -1,0 +1,51 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ask/rfqs
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+    - key: Idempotency-Key
+      value: "{{idempotency_key}}"
+      description: Use the same key and payload on retries. A changed payload returns 409.
+  body:
+    type: json
+    content: |-
+      {
+        "external_ref": "rfq-example-001",
+        "external_user_id": "customer-example-42",
+        "language": "en",
+        "requirement": {
+          "title": "Custom cotton tote bag",
+          "quantity": 500,
+          "unit": "pcs",
+          "destination": "US",
+          "specs": "Natural cotton canvas, two-color logo."
+        }
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": "22222222-2222-4222-8222-222222222222",
+          "external_ref": "rfq-example-001",
+          "status": "new",
+          "version": 1,
+          "requirement": {
+            "title": "Custom cotton tote bag",
+            "quantity": 500,
+            "unit": "pcs",
+            "destination": "US",
+            "specs": "Natural cotton canvas, two-color logo."
+          }
+        }
+      }
+order: 1000

@@ -1,0 +1,45 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Send a text message` in your private environment. Clear it after use.
+
+  Production HIOBuy API Key only; scope supplier_inquiry:write. HIOBuy administration enables the App and provisions its V2 binding. The App is derived from the Key: omit external_app_id and never send X-External-App-Id or HIOAsk credentials. All calls belong on your backend; enforce your own end-user ownership. Static PNG/JPEG/WebP uploads are available with image permission; new video uploads remain unavailable. Images are at most 10 MiB, with width and height each at most 2400 pixels; resize proportionally before upload because this public API does not auto-resize.
+
+  **Key scopes**  `supplier_inquiry:write`
+
+  **Local values**  `idempotency_key`, `conversation_id`, `client_message_id`
+
+  Use a fresh idempotency key for each logical operation. Reuse it only when retrying the same payload. Check the current state before retrying a payment.
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `client_message_id` | string | Example | Example: `{{client_message_id}}` |
+  | `type` | string | Example | Example: `text` |
+  | `content` | string | Example | Example: `Can the supplier provide neutral packaging?` |
+
+  **Success**  `200` Idempotent replay · `201` Success
+
+  Response fields include `data`, `data.reply_to_message_id`, `data.recalled_at`, `data.id`, `data.conversation_id`, `data.client_message_id`, `data.type`, `data.content`.
+
+  [API guide](https://hiobuy.com/en/api-docs/supplier-inquiry-questions) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/ask/conversations/{{conversation_id}}/messages
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+  - key: Idempotency-Key
+    value: "{{idempotency_key}}"
+    description: Scoped to client, App and route; changed payload returns 409.
+body:
+  type: json
+  content: |-
+    {
+      "client_message_id": "{{client_message_id}}",
+      "type": "text",
+      "content": "Can the supplier provide neutral packaging?"
+    }
+examples: ./.resources/Send a text message.resources/examples
+order: 5000

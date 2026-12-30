@@ -1,0 +1,40 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Search by uploaded image` in your private environment. Clear it after use.
+
+  Upload an image to the same channel first, then pass its image_id here.
+
+  Select one channel per request. 1688/Taobao accept image_id, image_url, or image_base64; Weidian requires image_url. image_address is supplemental 1688 metadata and cannot replace the image input. The complete JSON body is limited to 6 MiB (6,291,456 bytes), including Base64; this is not a source-image download limit. No universal source-file byte or pixel maximum is guaranteed across marketplaces. Prefer a clear JPEG/PNG; roughly 1024 pixels on the long edge, JPEG quality 80 and 200 KB–1 MB are optional optimization targets, not API limits.
+
+  **Key scopes**  `product:search`
+
+  **Local values**  `image_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `1688`, `taobao`, `weidian` |
+  | `image_id` | string | Example | From POST /v1/products/upload-image; skips re-upload (maps to 1688 imageId / Taobao image_id) |
+  | `page` | integer | Example | Page number, starting at 1. |
+  | `page_size` | integer | Example | Channel-dependent: Weidian clamps to 1–100; 1688 to 1–50; Taobao standard format to 1–20. |
+
+  **Success**  `200` standard: unified HIOBuy model; upstream: UpstreamApiResponse with vendor JSON
+
+  [API guide](https://hiobuy.com/en/api-docs/product-image-search) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/search-by-image
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "image_id": "{{image_id}}",
+      "page": 1,
+      "page_size": 10
+    }
+examples: ./.resources/Search by uploaded image.resources/examples
+order: 5000

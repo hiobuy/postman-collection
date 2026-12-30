@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Parse a delivery address` in your private environment. Clear it after use.
+
+  Parse country/province/city/area into standardized address_code. Requires app-scoped 1688 channel access, managed by HIOBuy for new integrations; personal OAuth applies only to eligible legacy accounts.
+
+  **Key scopes**  `order:create`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `country` | string | Required | Example: `China` |
+  | `province` | string | Required | Example: `Zhejiang` |
+  | `city` | string | Required | Example: `Hangzhou` |
+  | `area` | string | Required | Example: `Binjiang` |
+
+  **Success**  `200` address_code and normalized country/province/city/area
+
+  [API guide](https://hiobuy.com/en/api-docs/orders) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/address/parse
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "country": "China",
+      "province": "Zhejiang",
+      "city": "Hangzhou",
+      "area": "Binjiang"
+    }
+examples: ./.resources/Parse a delivery address.resources/examples
+order: 11000

@@ -1,5 +1,12 @@
 $kind: http-request
-description: List the shipping channels for a US destination. Change `country_code` to a two-letter destination code. Requires a connected warehouse and `warehouse:read` or `shipment:create`. Reference rates do not guarantee a final price.
+description: |-
+  List the shipping channels for a US destination. Change `country_code` to a two-letter destination code. Requires a connected warehouse and `warehouse:read` or `shipment:create`. Reference rates do not guarantee a final price.
+
+  Returns normalized channel capabilities, supported and unsupported item attributes, billing metadata, logo_url, structured reference transit times, and a channel-rule summary. country_code strictly filters destination applicability; channels for other countries are omitted. unsupported_attributes is an additive optional field for backward compatibility. Use include=regions,services,rate_cards,rules for optional expansions. Service region_prices use PERCENT for percentage points (10 means 10%) and MINOR_UNIT for fixed CNY amounts in fen.
+
+  **Success**  `200` Shipping channel catalog; monetary_unit is CNY_minor and all rate cards are reference-only
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-shipping-channels) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
 url: https://api.hiobuy.com/v1/fulfillment/shipping/channels?country_code=US
 method: GET
 headers:
@@ -16,4 +23,5 @@ scripts:
         pm.expect(data.error).to.be.undefined;
       });
     language: text/javascript
+examples: ./.resources/List shipping channels to the US.resources/examples
 order: 2000

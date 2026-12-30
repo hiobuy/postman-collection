@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/support/tickets
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "category": "PACKAGE",
+        "subject": "Package received with missing items",
+        "priority": "NORMAL",
+        "related_resource": {
+          "type": "PACKAGE",
+          "id": "{{package_id}}"
+        },
+        "message": "The package should contain 10 items, but only 8 items were received."
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

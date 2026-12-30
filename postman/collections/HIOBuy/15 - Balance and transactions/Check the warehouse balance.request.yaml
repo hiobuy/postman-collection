@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Check the warehouse balance` in your private environment. Clear it after use.
+
+  Warehouse-mode only. Amounts are fen (`monetary_unit: CNY_minor` on Public responses).
+
+  **Key scopes**  `warehouse:read`
+
+  **Success**  `200` Available / frozen balance
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-balance) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/balance
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Check the warehouse balance.resources/examples
+order: 1000

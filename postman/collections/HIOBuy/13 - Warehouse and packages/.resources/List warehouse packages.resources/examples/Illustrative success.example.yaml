@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/fulfillment/packages?page=1&page_size=10
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: status
+      value: ""
+      disabled: true
+      description: Comma-separated or repeated Package Status CODEs
+    - key: tracking_number
+      value: ""
+      disabled: true
+      description: Optional filter.
+    - key: page
+      value: "1"
+      description: Optional filter.
+    - key: page_size
+      value: "10"
+      description: Optional filter.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [],
+        "pagination": {
+          "page": 1,
+          "page_size": 20,
+          "total": 128,
+          "total_pages": 7
+        },
+        "request_id": "req_…"
+      }
+order: 1000

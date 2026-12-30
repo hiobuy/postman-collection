@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/orders/poizon/pay
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+    - key: Idempotency-Key
+      value: "{{idempotency_key}}"
+      description: Optional, recommended for payment. Reuse the same key for retries of one payment attempt; a new key submits a new real payment. For 1688/Taobao warehouse procurement only, after an explicit HTTP 402 INSUFFICIENT_BALANCE rejection, a caller may retry the same key after topping up; the Gateway starts one new payment attempt with a distinct downstream key. Successful, processing and unknown outcomes are never reopened by this exception. Taobao self standard uncertain results, including transport-unknown or stale attempts, refresh order status read-only and persist confirmed success. Different parameters return 409. Do not automatically change keys for pending/unknown. Follow payment_recovery and verify marketplace payment records before any new attempt.
+  body:
+    type: json
+    content: |-
+      {
+        "order_id": "{{order_id}}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "poizon",
+        "order_id": "1234567890",
+        "request_id": "req_example",
+        "success": true
+      }
+order: 1000

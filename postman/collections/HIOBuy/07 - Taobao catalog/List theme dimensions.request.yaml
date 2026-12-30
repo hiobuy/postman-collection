@@ -1,0 +1,40 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `List theme dimensions` in your private environment. Clear it after use.
+
+  Taobao theme dimension list (/traffic/theme/getThemeDimList).
+
+  **Key scopes**  `product:search`
+
+  **Local values**  `theme_channel_type`, `theme_content_type`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Example | Allowed values include `taobao` |
+  | `theme_channel_type` | string | Example | Example: `{{theme_channel_type}}` |
+  | `theme_content_type` | string | Example | Example: `{{theme_content_type}}` |
+  | `page_no` | number | Example | Example: `1` |
+  | `page_size` | number | Example | Maximum number of records to request per page. |
+
+  **Success**  `200` Success
+
+  [API guide](https://hiobuy.com/en/api-docs/products) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/themes/dimensions
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "taobao",
+      "theme_channel_type": "{{theme_channel_type}}",
+      "theme_content_type": "{{theme_content_type}}",
+      "page_no": 1,
+      "page_size": 10
+    }
+examples: ./.resources/List theme dimensions.resources/examples
+order: 2000

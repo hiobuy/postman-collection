@@ -1,0 +1,56 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ask/rfq-batches
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+    - key: Idempotency-Key
+      value: "{{idempotency_key}}"
+      description: Use the same key and payload on retries. A changed payload returns 409.
+  body:
+    type: json
+    content: |-
+      {
+        "external_batch_ref": "{{external_batch_ref}}",
+        "items": [
+          {
+            "external_ref": "totes-001",
+            "requirement": {
+              "title": "Custom cotton tote bag",
+              "quantity": 500,
+              "unit": "pcs",
+              "destination": "US",
+              "specs": "Natural cotton canvas, two-color logo."
+            }
+          },
+          {
+            "external_ref": "totes-002",
+            "requirement": {
+              "title": "Canvas tote bag",
+              "quantity": 300,
+              "unit": "pcs",
+              "destination": "US",
+              "specs": "Natural cotton canvas, two-color logo."
+            }
+          }
+        ]
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

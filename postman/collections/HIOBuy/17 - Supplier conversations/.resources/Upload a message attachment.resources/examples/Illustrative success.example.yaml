@@ -1,0 +1,38 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ask/conversations/{{conversation_id}}/attachments
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: image/png
+    - key: Idempotency-Key
+      value: "{{idempotency_key}}"
+    - key: X-Image-Filename
+      value: product.png
+      disabled: true
+      description: Percent-encoded plain filename, up to 128 decoded Unicode characters.
+  body:
+    type: file
+    content: {}
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": "33333333-3333-4333-8333-333333333333",
+          "filename": "packaging.png",
+          "content_type": "image/png",
+          "size": 12345,
+          "width": 1200,
+          "height": 800,
+          "content_path": "/v1/ask/attachments/33333333-3333-4333-8333-333333333333/content"
+        }
+      }
+order: 1000

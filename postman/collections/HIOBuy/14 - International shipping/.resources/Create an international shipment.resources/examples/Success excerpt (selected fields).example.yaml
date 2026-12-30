@@ -1,0 +1,46 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/fulfillment/shipments/create
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+    - key: Idempotency-Key
+      value: "{{idempotency_key}}"
+      description: Recommended for safe retries. Reusing a key with the same request replays the original result; reusing it with a different request returns 409.
+  body:
+    type: json
+    content: |-
+      {
+        "tracking_numbers": [
+          "{{tracking_number}}"
+        ],
+        "shipping_channel_code": "{{shipping_channel_code}}",
+        "receiver": {
+          "name": "Alex Morgan",
+          "mobile": "+12025550123",
+          "country_code": "US",
+          "postal_code": "10001",
+          "address_line1": "123 Example Ave, Apt 4B",
+          "province": "New York",
+          "city": "New York"
+        },
+        "external_shipment_id": "{{external_shipment_id}}",
+        "remark": "Example consolidation request"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "107",
+        "status": "PENDING",
+        "request_id": "req_example"
+      }
+order: 1000

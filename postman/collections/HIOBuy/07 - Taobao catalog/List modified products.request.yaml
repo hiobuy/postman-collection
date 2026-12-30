@@ -1,0 +1,40 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `List modified products` in your private environment. Clear it after use.
+
+  Taobao distribution SPUs (/product/spus/get).
+
+  **Key scopes**  `product:search`
+
+  **Local values**  `spu_status`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Example | Allowed values include `taobao` |
+  | `start_modified_time` | number | Example | Example: `1790812800000` |
+  | `end_modified_time` | number | Example | Example: `1790899200000` |
+  | `status` | string | Example | Example: `{{spu_status}}` |
+  | `page_size` | number | Example | Maximum number of records to request per page. |
+
+  **Success**  `200` Success
+
+  [API guide](https://hiobuy.com/en/api-docs/products) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/spus/list
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "taobao",
+      "start_modified_time": 1790812800000,
+      "end_modified_time": 1790899200000,
+      "status": "{{spu_status}}",
+      "page_size": 10
+    }
+examples: ./.resources/List modified products.resources/examples
+order: 4000

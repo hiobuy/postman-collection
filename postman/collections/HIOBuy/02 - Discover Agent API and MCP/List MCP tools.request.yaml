@@ -1,5 +1,8 @@
 $kind: http-request
-description: Retrieve the tools visible to your key. Compare `result.tools[].name` with the Agent API tool IDs. This example uses the same per-request metadata as discovery and requires no session.
+description: |-
+  Retrieve the tools visible to your key. Compare `result.tools[].name` with the Agent API tool IDs. This example uses the same per-request metadata as discovery and requires no session.
+
+  [Agent API and MCP guide](https://hiobuy.com/en/api-docs/agent-api)
 url: https://api.hiobuy.com/mcp
 method: POST
 headers:
@@ -33,4 +36,5 @@ scripts:
         pm.expect(data.result.tools).to.be.an("array");
       });
     language: text/javascript
+examples: ./.resources/List MCP tools.resources/examples
 order: 3000

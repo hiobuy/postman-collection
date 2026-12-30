@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/products/spus/list
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "taobao",
+        "start_modified_time": 1790812800000,
+        "end_modified_time": 1790899200000,
+        "status": "{{spu_status}}",
+        "page_size": 10
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

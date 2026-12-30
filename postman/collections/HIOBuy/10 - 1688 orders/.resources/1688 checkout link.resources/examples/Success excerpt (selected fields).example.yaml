@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/orders/1688/payment-link
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "order_ids": [
+          "{{order_id}}"
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "1688",
+        "success": true,
+        "payment_method": "cross_border_pay",
+        "cant_pay_order_ids": [],
+        "request_id": "req_example"
+      }
+order: 1000

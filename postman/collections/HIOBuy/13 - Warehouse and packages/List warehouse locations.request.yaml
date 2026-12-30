@@ -1,0 +1,31 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `List warehouse locations` in your private environment. Clear it after use.
+
+  List fulfillment warehouse locations.
+
+  **Key scopes**  `warehouse:read`
+
+  **Success**  `200` Location list
+
+  Response fields include `data`, `request_id`.
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-locations) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/locations?destination_country=US
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: destination_country
+    value: US
+    description: ISO 3166-1 alpha-2, e.g. KR
+  - key: receiving_status
+    value: ""
+    disabled: true
+    description: Optional filter.
+  - key: status
+    value: ""
+    disabled: true
+    description: Optional filter.
+examples: ./.resources/List warehouse locations.resources/examples
+order: 1000

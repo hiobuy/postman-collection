@@ -1,0 +1,50 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Update the delivery address` in your private environment. Clear it after use.
+
+  Seller may need to confirm for remote areas or freight changes.
+
+  **Key scopes**  `order:create`
+
+  **Local values**  `order_id`, `address_id`, `town`, `town_code`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `order_id` | string | Required | Order identifier returned by creation or lookup. |
+  | `receive_address` | object | Required | Example: `address_id, full_name, mobile, phone` |
+
+  **Success**  `200` address_update_accepted boolean from upstream
+
+  [API guide](https://hiobuy.com/en/api-docs/orders) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/address/update
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "order_id": "{{order_id}}",
+      "receive_address": {
+        "address_id": "{{address_id}}",
+        "full_name": "Lin",
+        "mobile": "13800000000",
+        "phone": "057100000000",
+        "post_code": "310000",
+        "province_text": "Zhejiang",
+        "province_code": "330000",
+        "city_text": "Hangzhou",
+        "city_code": "330100",
+        "area_text": "Binjiang",
+        "area_code": "330108",
+        "town_text": "{{town}}",
+        "town_code": "{{town_code}}",
+        "address": "88 Example Road",
+        "district_code": "330108"
+      }
+    }
+examples: ./.resources/Update the delivery address.resources/examples
+order: 12000

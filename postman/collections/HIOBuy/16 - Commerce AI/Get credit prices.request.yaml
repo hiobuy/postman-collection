@@ -1,0 +1,19 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Get credit prices` in your private environment. Clear it after use.
+
+  V1 public features: text.translate, image.remove_chinese_text, image.replace_chinese_text, image.background. Returns application-specific prices and availability; nonpublic integration rules are not public capabilities. Filter by the four public feature keys when building a public feature selector. Do not hard-code prices. Uses the metadata RPM bucket.
+
+  **Key scopes**  `product:translate`
+
+  **Success**  `200` Effective AI credit pricing rules
+
+  Response fields include `request_id`, `rules`.
+
+  [API guide](https://hiobuy.com/en/api-docs/commerce-ai) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/ai/credits/pricing
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Get credit prices.resources/examples
+order: 2000

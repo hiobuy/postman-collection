@@ -1,0 +1,51 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Preview a purchase` in your private environment. Clear it after use.
+
+  Keep products from one marketplace and one seller together. Inspect the returned line IDs and costs before creating a real order.
+
+  Unified preview: **`channel`**, **`receiver`** (domestic inbound address), **`lines`**.
+
+  **Key scopes**  `order:create`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `1688`, `taobao`, `weidian` |
+  | `receiver` | object | Required | Domestic inbound / warehouse address. Same shape for 1688, Taobao, and Weidian. |
+  | `lines` | array | Required | Order lines. Prefer `id` + `spec_id` + `quantity` (same `id` as search/detail). `offer_id` and `mi_id` remain compatible aliases of `id`. |
+
+  **Success**  `200` standard: normalized StandardOrderPreviewResult; upstream: raw vendor status in UpstreamApiResponse
+
+  Response fields include `channel`, `success`, `preview_id`, `total`, `unavailable_lines`, `sellers`, `trade_types`, `pay_channels`, `promotions`, `code`.
+
+  [API guide](https://hiobuy.com/en/api-docs/order-preview) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/preview
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "receiver": {
+        "name": "Lin",
+        "mobile": "13800000000",
+        "province": "Shanghai",
+        "city": "Shanghai",
+        "address": "88 Example Road",
+        "district": "Pudong"
+      },
+      "lines": [
+        {
+          "id": "712345678901",
+          "spec_id": "abc123",
+          "quantity": 2
+        }
+      ]
+    }
+examples: ./.resources/Preview a purchase.resources/examples
+order: 1000

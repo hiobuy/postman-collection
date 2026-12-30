@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ask/conversations/{{conversation_id}}/rating
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+    Idempotency-Key: "{{idempotency_key}}"
+  body:
+    type: json
+    content: |-
+      {
+        "rating": 5,
+        "comment": "Helpful supplier support."
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

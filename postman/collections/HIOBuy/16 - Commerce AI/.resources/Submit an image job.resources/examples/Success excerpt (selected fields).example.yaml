@@ -1,0 +1,41 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ai/image/jobs
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+    - key: X-Shop-Domain
+      value: "{{shop_domain}}"
+      description: Billing account domain, not workspace_id or the Portal organization Workspace. Discover this App's prepaid account shop using GET /v1/ai/account with only its API Key, or copy the exact value from this App's HTTP example. Keep it identical on estimates, execution, polling and balance reads. A different domain selects a different account; it does not move the prepaid balance. Existing merchant integrations keep their own store domain.
+    - key: X-Idempotency-Key
+      value: "{{idempotency_key}}"
+      description: Use a stable key for one processing intent. Same key and request replay the durable operation without another provider call or charge; a changed payload returns 409. A new intent needs a new key.
+  body:
+    type: json
+    content: |-
+      {
+        "type": "replace_chinese_text",
+        "image_url": "{{image_url}}",
+        "target_language": "en"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "request_id": "req_example",
+        "job": {
+          "id": "job_example",
+          "type": "replace_chinese_text",
+          "status": "queued",
+          "credits_used": 0
+        }
+      }
+order: 1000

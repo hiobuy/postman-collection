@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Pay shipment charges` in your private environment. Clear it after use.
+
+  This charges your fulfillment wallet. Verify the shipment ID, current amount and payment state first.
+
+  Accepts either the HIOBuy shipment ID or the external_shipment_id supplied at create time. Numeric-only path values use shipment_id; prefixed/non-numeric values use external_shipment_id. Empty body is allowed.
+
+  **Key scopes**  `shipment:create`
+
+  **Local values**  `idempotency_key`, `shipment_id`
+
+  Use a fresh idempotency key for each logical operation. Reuse it only when retrying the same payload. Check the current state before retrying a payment.
+
+  **Success**  `200` Payment result / updated status
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-shipments) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/shipments/{{shipment_id}}/pay
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+  - key: Idempotency-Key
+    value: "{{idempotency_key}}"
+    description: Recommended for safe retries. Reusing a key with the same request replays the original result; reusing it with a different request returns 409.
+body:
+  type: json
+  content: "{}"
+examples: ./.resources/Pay shipment charges.resources/examples
+order: 7000

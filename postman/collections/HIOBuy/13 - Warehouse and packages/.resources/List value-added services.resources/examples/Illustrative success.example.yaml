@@ -1,0 +1,46 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/fulfillment/value-added-services?language=en
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: language
+      value: en
+      description: Display language for localized labels (default en)
+    - key: stage
+      value: ""
+      disabled: true
+      description: Optional filter.
+    - key: category
+      value: ""
+      disabled: true
+      description: Optional filter.
+    - key: status
+      value: ""
+      disabled: true
+      description: Optional filter.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "code": "1",
+            "name": "拆包清点",
+            "stage": "INBOUND",
+            "pricing_type": "PER_PACKAGE",
+            "unit": "package",
+            "price": 5,
+            "currency": "CNY",
+            "status": "ACTIVE"
+          }
+        ],
+        "request_id": "req_..."
+      }
+order: 1000

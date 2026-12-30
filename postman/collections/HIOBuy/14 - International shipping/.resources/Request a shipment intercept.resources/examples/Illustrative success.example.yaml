@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/fulfillment/shipments/{{shipment_id}}/intercept
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "reason": "CUSTOMER_REQUEST",
+        "remark": "Customer requested to stop the shipment before dispatch."
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "shipment_id": "107",
+        "interception": {
+          "status": "REQUESTED",
+          "reason": "ADDRESS_ISSUE",
+          "remark": "Customer address needs to be corrected.",
+          "requested_at": "2026-08-20T12:30:00Z"
+        }
+      }
+order: 1000

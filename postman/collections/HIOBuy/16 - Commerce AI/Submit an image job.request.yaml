@@ -1,0 +1,50 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Submit an image job` in your private environment. Clear it after use.
+
+  This can spend prepaid credits. Supply a public image URL you control and save the returned job ID.
+
+  V1 public types: remove_chinese_text, replace_chinese_text, white_background (standard price 1 Credit/image; read App pricing). Only these three image operations are offered to ordinary developer Apps. Source must be approved public HTTPS; no multipart/base64 or arbitrary host upload is accepted here. Default download limits: 10 MiB, 25,000,000 pixels, 3 redirects, 15 seconds (deployment settings may differ). Portal Playground upload has its separate 5 MiB limit; it is not a public bearer-auth upload endpoint. Credits and jobs reserve atomically; stored results resume without another inference.
+
+  **Key scopes**  `product:translate`
+
+  **Local values**  `shop_domain`, `idempotency_key`, `image_url`
+
+  Use a fresh idempotency key for each logical operation. Reuse it only when retrying the same payload. Check the current state before retrying a payment.
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `type` | string | Required | Allowed values include `remove_chinese_text`, `replace_chinese_text`, `white_background` |
+  | `image_url` | string | Required | A reachable URL for an image you may process. |
+  | `target_language` | string | Example | Required by replace_chinese_text |
+
+  **Success**  `200` Existing idempotent job · `202` Accepted job; inspect job.status and billing_state
+
+  Response fields include `request_id`, `job`, `credits_balance`.
+
+  [API guide](https://hiobuy.com/en/api-docs/commerce-ai) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/ai/image/jobs
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+  - key: X-Shop-Domain
+    value: "{{shop_domain}}"
+    description: Billing account domain, not workspace_id or the Portal organization Workspace. Discover this App's prepaid account shop using GET /v1/ai/account with only its API Key, or copy the exact value from this App's HTTP example. Keep it identical on estimates, execution, polling and balance reads. A different domain selects a different account; it does not move the prepaid balance. Existing merchant integrations keep their own store domain.
+  - key: X-Idempotency-Key
+    value: "{{idempotency_key}}"
+    description: Use a stable key for one processing intent. Same key and request replay the durable operation without another provider call or charge; a changed payload returns 409. A new intent needs a new key.
+body:
+  type: json
+  content: |-
+    {
+      "type": "replace_chinese_text",
+      "image_url": "{{image_url}}",
+      "target_language": "en"
+    }
+examples: ./.resources/Submit an image job.resources/examples
+order: 7000

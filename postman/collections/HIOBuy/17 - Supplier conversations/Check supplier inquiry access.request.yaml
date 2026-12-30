@@ -1,0 +1,19 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Check supplier inquiry access` in your private environment. Clear it after use.
+
+  Check enabled before creating a conversation. Enforce end-user ownership on your backend.
+
+  Read-only readiness check with any valid HIOBuy Key, including a test Key; no inquiry scope is required for identity. A test Key reports environment=sandbox and enabled=false. Real chat requires a production Key, App enablement/V2 mapping and read/write scopes. webhook_configured checks an active subscription to at least one foundational event (ask.message.created, ask.conversation.updated or ask.conversation.closed). It is not a recall/media capability flag, and does not prove complete subscriptions or successful delivery.
+
+  **Success**  `200` Verified identity and capability
+
+  Response fields include `data`, `data.app`, `data.api_key`, `data.rfq`, `data.inquiry`.
+
+  [API guide](https://hiobuy.com/en/api-docs/supplier-inquiry) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/ask/identity
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Check supplier inquiry access.resources/examples
+order: 1000

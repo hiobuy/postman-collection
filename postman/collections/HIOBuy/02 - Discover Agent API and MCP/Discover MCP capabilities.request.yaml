@@ -1,5 +1,8 @@
 $kind: http-request
-description: Discover the server identity, supported versions and capabilities using the stateless MCP revision `2026-07-28`. The `Mcp-Method` header must match the JSON-RPC method. Expect a JSON object or a server-sent event containing JSON.
+description: |-
+  Discover the server identity, supported versions and capabilities using the stateless MCP revision `2026-07-28`. The `Mcp-Method` header must match the JSON-RPC method. Expect a JSON object or a server-sent event containing JSON.
+
+  [Agent API and MCP guide](https://hiobuy.com/en/api-docs/agent-api)
 url: https://api.hiobuy.com/mcp
 method: POST
 headers:

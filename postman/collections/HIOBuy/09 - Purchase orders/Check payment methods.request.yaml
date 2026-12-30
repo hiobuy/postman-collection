@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Check payment methods` in your private environment. Clear it after use.
+
+  Advanced native-buyer account API, separate from managed-wallet payment. Uses the configured managed or eligible retained buyer token and native 1688 order IDs, not warehouse procurement IDs. New integrations do not need personal marketplace authorization; personal account setup is only relevant to existing eligible legacy arrangements. Query a native 1688 order's currently supported payment channels via alibaba.trade.payWay.query. Live key with order:read scope and enabled 1688 plan access required; the authorized buyer must be the order's buyer MAIN account (vendor error 500_2 otherwise).
+
+  **Key scopes**  `order:read`
+
+  **Local values**  `order_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `1688` |
+  | `order_id` | string | Required | Native 1688 buyer order ID as a decimal string, <= 9223372036854775807. No JSON numbers or warehouse procurement IDs. |
+
+  **Success**  `200` Query result, NOT payment or settlement. Always inspect success.
+
+  Response fields include `channel`, `success`, `order_id`, `channels`, `payment_amount`, `payment_deadline`, `error_code`, `error_message`, `monetary_unit`, `request_id`.
+
+  [API guide](https://hiobuy.com/en/api-docs/order-payment-methods) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/payment-methods
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "order_id": "{{order_id}}"
+    }
+examples: ./.resources/Check payment methods.resources/examples
+order: 7000

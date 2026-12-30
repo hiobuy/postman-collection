@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/fulfillment/shipments/item-attributes?language=en
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: language
+      value: en
+      description: Display language for localized labels (default en)
+    - key: destination_country_code
+      value: ""
+      disabled: true
+      description: Optional filter.
+    - key: shipping_channel_code
+      value: ""
+      disabled: true
+      description: Optional filter.
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

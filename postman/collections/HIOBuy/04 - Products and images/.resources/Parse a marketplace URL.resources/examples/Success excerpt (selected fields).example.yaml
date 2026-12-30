@@ -1,0 +1,62 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/products/parse
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "url": "https://detail.1688.com/offer/554456348334.html",
+        "channel": "1688"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "product": {
+          "id": "554456348334",
+          "channel": "1688",
+          "source_product_id": "554456348334",
+          "min_order_quantity": 10,
+          "order_quantity_multiple": 6,
+          "title": {
+            "original": "...",
+            "translated": "...",
+            "language": "en"
+          },
+          "price": {
+            "display_amount": 29.9,
+            "promotion_amount": 24.9
+          },
+          "variants": [
+            {
+              "sku_id": "b266e0...",
+              "upstream_sku_id": "12123313",
+              "stock": 100,
+              "shipping": {
+                "width_cm": 10,
+                "length_cm": 10,
+                "height_cm": 10,
+                "weight_kg": 1.2,
+                "official_width_cm": 5,
+                "official_length_cm": 12,
+                "official_height_cm": 14,
+                "official_weight_kg": 0.001,
+                "ai_weight_kg": 0.001,
+                "ai_weight_accuracy": "80%",
+                "source": "商家自填"
+              }
+            }
+          ]
+        },
+        "request_id": "req_..."
+      }
+order: 1000

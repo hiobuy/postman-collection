@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Cancel a shipment` in your private environment. Clear it after use.
+
+  Accepts either the HIOBuy shipment ID or the external_shipment_id supplied at create time. Numeric-only path values use shipment_id; prefixed/non-numeric values use external_shipment_id.
+
+  **Key scopes**  `shipment:create`
+
+  **Local values**  `shipment_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `cancel_reason` | string | Required | Select a cancellation reason accepted by the channel. |
+
+  **Success**  `200` Cancelled
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-shipments) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/shipments/{{shipment_id}}/cancel
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "cancel_reason": "buyer_request"
+    }
+examples: ./.resources/Cancel a shipment.resources/examples
+order: 10000

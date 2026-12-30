@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `List product SKUs` in your private environment. Clear it after use.
+
+  Cursor-paginated POIZON SKU list via `/product/querySkuList` (`startId`, `pageSize` 1–2000).
+
+  **Key scopes**  `product:search`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `dw_spu_ids` | array | Example | Example: `list of 1` |
+  | `page_size` | integer | Example | Maximum number of records to request per page. |
+
+  **Success**  `200` POIZON B2B OpenAPI response envelope with request_id
+
+  Response fields include `channel`, `request_id`.
+
+  [API guide](https://hiobuy.com/en/api-docs/poizon) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/poizon/sku-list
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "dw_spu_ids": [
+        "81293"
+      ],
+      "page_size": 10
+    }
+examples: ./.resources/List product SKUs.resources/examples
+order: 1000

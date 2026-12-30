@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/orders/list
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "taobao",
+        "start_time": "2026-10-01 00:00:00",
+        "end_time": "2026-10-12 23:59:59",
+        "time_type": "updated",
+        "timezone": "Asia/Shanghai",
+        "page_no": 1,
+        "page_size": 50,
+        "response_format": "standard"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

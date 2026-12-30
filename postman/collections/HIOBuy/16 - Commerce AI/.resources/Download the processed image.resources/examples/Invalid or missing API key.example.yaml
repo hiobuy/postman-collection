@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ai/assets/{{job_id}}.webp
+  method: GET
+  headers:
+    - key: Accept
+      value: "*/*"
+    - key: X-Shop-Domain
+      value: "{{shop_domain}}"
+      description: "Required for private Playground results: use the original task's prepaid account domain and owning App API Key. Omit only for legacy public assets."
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

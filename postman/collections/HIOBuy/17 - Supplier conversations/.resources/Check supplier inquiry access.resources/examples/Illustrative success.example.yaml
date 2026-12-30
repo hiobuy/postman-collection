@@ -1,0 +1,44 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ask/identity
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "app": {
+            "id": "app_example",
+            "name": "Example integration"
+          },
+          "api_key": {
+            "environment": "production",
+            "scopes": [
+              "supplier_inquiry:read",
+              "supplier_inquiry:write",
+              "rfq:read"
+            ]
+          },
+          "inquiry": {
+            "enabled": true,
+            "mapped": true,
+            "read": true,
+            "write": true,
+            "webhook_configured": true
+          },
+          "rfq": {
+            "enabled": true,
+            "read": true,
+            "write": false,
+            "webhook_configured": true
+          }
+        }
+      }
+order: 1000

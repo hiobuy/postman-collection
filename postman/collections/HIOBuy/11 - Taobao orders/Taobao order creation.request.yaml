@@ -1,0 +1,50 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Taobao order creation` in your private environment. Clear it after use.
+
+  Same as `POST /v1/orders/create` with channel=taobao. Prefer the resolved preview offer_id/spec_id pair as create id/spec_id; keep both IDs from the same returned line. Self unified create also resolves original detail IDs; warehouse create forwards identifiers without another Gateway batch-check. One Channel, One Seller, One Order. Self unified create validates seller_id and every requested product/SKU using the existing render response, without an additional render call. Legacy numeric procurement IDs require a read-only render first. Persist every order_list[] ID; top-level order_id remains the first for compatibility.
+
+  **Key scopes**  `order:create`
+
+  **Local values**  `idempotency_key`
+
+  Use a fresh idempotency key for each logical operation. Reuse it only when retrying the same payload. Check the current state before retrying a payment.
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `receiver` | object | Required | Domestic inbound / warehouse address. Same shape for 1688, Taobao, and Weidian. |
+  | `lines` | array | Required | Use the item ID, variant spec_id and quantity from a single seller. |
+
+  **Success**  `200` Success · `201` standard: unified HIOBuy model; upstream: UpstreamApiResponse with vendor JSON. HIOBuy Fulfillment (warehouse), successful standard create: when order_id is missing, null or blank and order_sn is a non-empty string, order_id equals order_sn. The original order_sn and any existing non-empty order_id are preserved. Upstream-format payloads are unchanged.
+
+  [API guide](https://hiobuy.com/en/api-docs/order-create) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/taobao/create
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Idempotency-Key: "{{idempotency_key}}"
+body:
+  type: json
+  content: |-
+    {
+      "receiver": {
+        "name": "Lin",
+        "mobile": "13800000000",
+        "province": "Shanghai",
+        "city": "Shanghai",
+        "address": "88 Example Road",
+        "district": "Pudong"
+      },
+      "lines": [
+        {
+          "id": "12345",
+          "spec_id": "67890",
+          "quantity": 1
+        }
+      ]
+    }
+examples: ./.resources/Taobao order creation.resources/examples
+order: 2000

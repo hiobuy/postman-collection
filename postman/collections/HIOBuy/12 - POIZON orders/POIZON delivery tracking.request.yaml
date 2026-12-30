@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `POIZON delivery tracking` in your private environment. Clear it after use.
+
+  POIZON logistics trace (shortcut).
+
+  **Key scopes**  `order:read`, `tracking:read`
+
+  **Local values**  `order_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `order_id` | string | Required | POIZON customerOrderNo or warehouse order_id |
+
+  **Success**  `200` Logistics trace
+
+  [API guide](https://hiobuy.com/en/api-docs/order-logistics-trace) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/poizon/logistics/trace
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "order_id": "{{order_id}}"
+    }
+examples: ./.resources/POIZON delivery tracking.resources/examples
+order: 6000

@@ -1,0 +1,47 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `List RFQs` in your private environment. Clear it after use.
+
+  Use a server-side HIOBuy production API Key with rfq:read. HIOBuy derives the App from the Key. HIOBuy grants RFQ scopes by invitation in the App admin settings. RFQ access also requires HIOAsk App opt-in.
+
+  **Key scopes**  `rfq:read`
+
+  **Success**  `200` Success
+
+  Response fields include `data`, `pagination`.
+
+  [API guide](https://hiobuy.com/en/api-docs/rfq) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/ask/rfqs?limit=10
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: status
+    value: ""
+    disabled: true
+    description: Optional filter.
+  - key: external_ref
+    value: ""
+    disabled: true
+    description: Optional filter.
+  - key: external_user_id
+    value: ""
+    disabled: true
+    description: Optional filter.
+  - key: batch_id
+    value: ""
+    disabled: true
+    description: Optional filter.
+  - key: updated_after
+    value: ""
+    disabled: true
+    description: Optional filter.
+  - key: limit
+    value: "10"
+    description: Optional filter.
+  - key: cursor
+    value: ""
+    disabled: true
+    description: Optional filter.
+examples: ./.resources/List RFQs.resources/examples
+order: 2000

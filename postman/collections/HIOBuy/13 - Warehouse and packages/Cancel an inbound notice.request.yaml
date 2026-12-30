@@ -1,0 +1,19 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Cancel an inbound notice` in your private environment. Clear it after use.
+
+  Accepts the HIOBuy package ID or a developer-provided external identifier supported by the warehouse. The path value is forwarded as packageNum.
+
+  **Key scopes**  `shipment:create`
+
+  **Local values**  `package_id`
+
+  **Success**  `200` Cancelled
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-inbounds) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/inbounds/{{package_id}}
+method: DELETE
+headers:
+  Accept: application/json
+examples: ./.resources/Cancel an inbound notice.resources/examples
+order: 6000

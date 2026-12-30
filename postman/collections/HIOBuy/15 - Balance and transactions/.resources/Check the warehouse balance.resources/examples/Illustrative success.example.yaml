@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/fulfillment/balance
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "balance": {
+          "available": {
+            "amount": 500000,
+            "currency": "CNY"
+          },
+          "frozen": {
+            "amount": 12000,
+            "currency": "CNY"
+          },
+          "total": {
+            "amount": 512000,
+            "currency": "CNY"
+          }
+        },
+        "request_id": "req_..."
+      }
+order: 1000

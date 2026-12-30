@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `List enabled sales channels` in your private environment. Clear it after use.
+
+  Check whether the requested marketplace supports the operation before choosing a channel.
+
+  **Key scopes**  `product:parse`
+
+  **Success**  `200` Channel list
+
+  [API guide](https://hiobuy.com/en/api-docs/products) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/channels
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/List enabled sales channels.resources/examples
+order: 1000

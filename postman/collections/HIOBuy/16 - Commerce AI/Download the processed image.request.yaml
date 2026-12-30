@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Download the processed image` in your private environment. Clear it after use.
+
+  Use the same shop and API key that submitted the job for private results.
+
+  Legacy integration assets retain their public URL behavior for existing Shopify compatibility; anyone with such a URL can read it. New private Playground results require the owning App's active API Key, product:translate scope, current AI access and the original X-Shop-Domain. The Portal reads these results through its authenticated BFF; an anonymous image URL alone does not grant access. Re-host public assets before persisting them in a merchant catalog. This does not make legacy public assets private.
+
+  **Key scopes**  `product:translate`
+
+  **Local values**  `shop_domain`, `job_id`
+
+  **Success**  `200` Processed WebP image
+
+  [API guide](https://hiobuy.com/en/api-docs/commerce-ai) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/ai/assets/{{job_id}}.webp
+method: GET
+headers:
+  - key: Accept
+    value: "*/*"
+  - key: X-Shop-Domain
+    value: "{{shop_domain}}"
+    description: "Required for private Playground results: use the original task's prepaid account domain and owning App API Key. Omit only for legacy public assets."
+examples: ./.resources/Download the processed image.resources/examples
+order: 9000

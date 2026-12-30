@@ -1,0 +1,43 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Answer a supplier question` in your private environment. Clear it after use.
+
+  Use a server-side HIOBuy production API Key with rfq:write. HIOBuy derives the App from the Key. HIOBuy grants RFQ scopes by invitation in the App admin settings. RFQ access also requires HIOAsk App opt-in. Creates a normal customer message. Omitting question_id answers the earliest open question. JSON limit 64 KiB.
+
+  **Key scopes**  `rfq:write`
+
+  **Local values**  `idempotency_key`, `rfq_id`
+
+  Use a fresh idempotency key for each logical operation. Reuse it only when retrying the same payload. Check the current state before retrying a payment.
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `version` | integer | Required | Current RFQ version returned by the latest read. |
+  | `text` | string | Required | Example: `Please use unbleached cotton.` |
+
+  **Success**  `200` Success or idempotent replay
+
+  Response fields include `data`, `data.id`, `data.number`, `data.external_ref`, `data.external_user_id`, `data.external_batch_ref`, `data.batch_id`, `data.status`.
+
+  [API guide](https://hiobuy.com/en/api-docs/rfq) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/ask/rfqs/{{rfq_id}}/answers
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+  - key: Idempotency-Key
+    value: "{{idempotency_key}}"
+    description: Use the same key and payload on retries. A changed payload returns 409.
+body:
+  type: json
+  content: |-
+    {
+      "version": 1,
+      "text": "Please use unbleached cotton."
+    }
+examples: ./.resources/Answer a supplier question.resources/examples
+order: 5000

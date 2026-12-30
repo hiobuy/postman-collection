@@ -1,0 +1,60 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ask/rfqs?limit=10
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: status
+      value: ""
+      disabled: true
+      description: Optional filter.
+    - key: external_ref
+      value: ""
+      disabled: true
+      description: Optional filter.
+    - key: external_user_id
+      value: ""
+      disabled: true
+      description: Optional filter.
+    - key: batch_id
+      value: ""
+      disabled: true
+      description: Optional filter.
+    - key: updated_after
+      value: ""
+      disabled: true
+      description: Optional filter.
+    - key: limit
+      value: "10"
+      description: Optional filter.
+    - key: cursor
+      value: ""
+      disabled: true
+      description: Optional filter.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "22222222-2222-4222-8222-222222222222",
+            "external_ref": "rfq-example-001",
+            "status": "new",
+            "version": 1,
+            "requirement": {
+              "title": "Custom cotton tote bag",
+              "quantity": 500,
+              "unit": "pcs",
+              "destination": "US",
+              "specs": "Natural cotton canvas, two-color logo."
+            }
+          }
+        ]
+      }
+order: 1000

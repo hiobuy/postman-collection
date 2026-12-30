@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Get popular category keywords` in your private environment. Clear it after use.
+
+  1688 category hot search keywords (topKeyword).
+
+  **Key scopes**  `product:search`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `1688` |
+  | `category_id` | string | Required | 1688 category id (sourceId) |
+
+  **Success**  `200` Hot keywords list
+
+  [API guide](https://hiobuy.com/en/api-docs/products) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/top-keywords
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "category_id": "67"
+    }
+examples: ./.resources/Get popular category keywords.resources/examples
+order: 5000

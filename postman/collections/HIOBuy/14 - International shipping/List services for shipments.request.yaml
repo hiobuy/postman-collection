@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `List services for shipments` in your private environment. Clear it after use.
+
+  List shipment value-added services catalog.
+
+  **Key scopes**  `warehouse:read`
+
+  **Success**  `200` Services with prices (fen)
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-shipments) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/shipments/services
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: "{}"
+examples: ./.resources/List services for shipments.resources/examples
+order: 3000

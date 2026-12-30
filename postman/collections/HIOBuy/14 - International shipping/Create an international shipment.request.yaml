@@ -1,0 +1,57 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Create an international shipment` in your private environment. Clear it after use.
+
+  This submits a warehouse processing request. Use received parcels and a valid route for the destination. Review the exact freight on the created shipment before paying.
+
+  **Key scopes**  `shipment:create`
+
+  **Local values**  `idempotency_key`, `tracking_number`, `shipping_channel_code`, `external_shipment_id`
+
+  Use a fresh idempotency key for each logical operation. Reuse it only when retrying the same payload. Check the current state before retrying a payment.
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `tracking_numbers` | array | Required | Tracking numbers of received parcels selected for shipment. |
+  | `shipping_channel_code` | string | Required | Use an active code from shipping channels. |
+  | `receiver` | object | Required | Replace the sample recipient and address with the intended destination. |
+  | `external_shipment_id` | string | Example | Unique reference from your own shipping system. |
+  | `remark` | string | Example | Short note to accompany this operation. |
+
+  **Success**  `201` Public id = warehouse numeric PK as string; order_sn; typically status PENDING
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-shipments) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/shipments/create
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+  - key: Idempotency-Key
+    value: "{{idempotency_key}}"
+    description: Recommended for safe retries. Reusing a key with the same request replays the original result; reusing it with a different request returns 409.
+body:
+  type: json
+  content: |-
+    {
+      "tracking_numbers": [
+        "{{tracking_number}}"
+      ],
+      "shipping_channel_code": "{{shipping_channel_code}}",
+      "receiver": {
+        "name": "Alex Morgan",
+        "mobile": "+12025550123",
+        "country_code": "US",
+        "postal_code": "10001",
+        "address_line1": "123 Example Ave, Apt 4B",
+        "province": "New York",
+        "city": "New York"
+      },
+      "external_shipment_id": "{{external_shipment_id}}",
+      "remark": "Example consolidation request"
+    }
+examples: ./.resources/Create an international shipment.resources/examples
+order: 4000

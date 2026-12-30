@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/orders/memo
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "order_id": "{{order_id}}",
+        "memo": "Pack together",
+        "remark_icon": "1"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

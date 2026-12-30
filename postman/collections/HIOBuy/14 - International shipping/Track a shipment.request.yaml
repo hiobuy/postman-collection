@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Track a shipment` in your private environment. Clear it after use.
+
+  Warehouse → overseas recipient scan events. timeline events contain required code, status, title, occurred_at, and details fields and are returned newest first. Event code and status are stable; title may be localized. Accepts the HIOBuy shipment ID or external_shipment_id; numeric-only path values use shipment_id and prefixed/non-numeric values use external_shipment_id. Replaces retired POST …/shipments/logistics/trace. Not domestic procurement trace and not package warehouse timeline.
+
+  **Key scopes**  `tracking:read`
+
+  **Local values**  `shipment_id`
+
+  **Success**  `200` Shipment tracking (detail-aligned subset)
+
+  Response fields include `status`, `interception`, `timeline`.
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-tracking) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/shipments/{{shipment_id}}/tracking?language=en
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: language
+    value: en
+    description: Display language for localized labels (default en)
+examples: ./.resources/Track a shipment.resources/examples
+order: 8000

@@ -1,0 +1,46 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Register a cross-border member` in your private environment. Clear it after use.
+
+  Registers an end-user as a 1688 cross-border member. Caller supplies out_login_id and out_member_id (ISV-side user identifiers). Requires app-scoped 1688 channel access, managed by HIOBuy for new integrations; personal OAuth applies only to eligible legacy accounts.
+
+  **Key scopes**  `order:create`
+
+  **Local values**  `site`, `out_login_id`, `out_member_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `country` | string | Required | Country code (1688 enum, e.g. japan) |
+  | `site` | string | Required | ISV site id: lowercase, no spaces, max 16 chars |
+  | `out_login_id` | string | Required | End-user login id at ISV (max 60) |
+  | `out_member_id` | string | Required | End-user unique id at ISV (max 60) |
+  | `email` | string | Required | Example: `buyer@example.com` |
+  | `mobile` | string | Required | Example: `2025550123` |
+  | `mobile_area` | string | Required | Mobile region (1688 enum, e.g. JP) |
+  | `ip` | string | Required | User IPv4 address |
+
+  **Success**  `200` Registration result (registered=true on success)
+
+  [API guide](https://hiobuy.com/en/api-docs/products) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/accounts/1688/register
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "country": "US",
+      "site": "{{site}}",
+      "out_login_id": "{{out_login_id}}",
+      "out_member_id": "{{out_member_id}}",
+      "email": "buyer@example.com",
+      "mobile": "2025550123",
+      "mobile_area": "1",
+      "ip": "192.0.2.1"
+    }
+examples: ./.resources/Register a cross-border member.resources/examples
+order: 4000

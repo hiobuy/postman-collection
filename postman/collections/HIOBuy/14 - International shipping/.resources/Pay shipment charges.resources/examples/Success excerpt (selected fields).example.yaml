@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/fulfillment/shipments/{{shipment_id}}/pay
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+    - key: Idempotency-Key
+      value: "{{idempotency_key}}"
+      description: Recommended for safe retries. Reusing a key with the same request replays the original result; reusing it with a different request returns 409.
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "status": "WAIT_SHIP",
+        "request_id": "req_example"
+      }
+order: 1000

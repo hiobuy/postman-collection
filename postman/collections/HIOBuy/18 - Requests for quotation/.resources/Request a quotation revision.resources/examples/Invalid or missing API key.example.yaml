@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ask/rfqs/{{rfq_id}}/quotations/{{quotation_version}}/decision
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+    - key: Idempotency-Key
+      value: "{{idempotency_key}}"
+      description: Use the same key and payload on retries. A changed payload returns 409.
+  body:
+    type: json
+    content: |-
+      {
+        "version": 1,
+        "action": "revision_requested",
+        "reason": "Please quote a smaller minimum order."
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

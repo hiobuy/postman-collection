@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/accounts/1688/register
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "country": "US",
+        "site": "{{site}}",
+        "out_login_id": "{{out_login_id}}",
+        "out_member_id": "{{out_member_id}}",
+        "email": "buyer@example.com",
+        "mobile": "2025550123",
+        "mobile_area": "1",
+        "ip": "192.0.2.1"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

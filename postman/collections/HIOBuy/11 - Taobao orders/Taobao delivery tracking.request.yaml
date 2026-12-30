@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Taobao delivery tracking` in your private environment. Clear it after use.
+
+  Taobao logistics trace (shortcut).
+
+  **Key scopes**  `order:read`, `tracking:read`
+
+  **Local values**  `order_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `order_id` | string | Required | Taobao purchase_id (main order) |
+
+  **Success**  `200` Logistics trace
+
+  [API guide](https://hiobuy.com/en/api-docs/order-logistics-trace) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/taobao/logistics/trace
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "order_id": "{{order_id}}"
+    }
+examples: ./.resources/Taobao delivery tracking.resources/examples
+order: 6000

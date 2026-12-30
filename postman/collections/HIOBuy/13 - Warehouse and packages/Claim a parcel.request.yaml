@@ -1,0 +1,34 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Claim a parcel` in your private environment. Clear it after use.
+
+  Claim only a parcel that belongs to you. Use the exact carrier tracking number.
+
+  Exact full domestic tracking match → creates a normal package. No unclaimed_id in the path.
+
+  **Key scopes**  `shipment:create`
+
+  **Local values**  `tracking_number`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `tracking_number` | string | Required | Carrier tracking number for the parcel. |
+
+  **Success**  `200` Claimed package
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-packages) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/unclaimed-packages/claim
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "tracking_number": "{{tracking_number}}"
+    }
+examples: ./.resources/Claim a parcel.resources/examples
+order: 8000

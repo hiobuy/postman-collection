@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Get a conversation` in your private environment. Clear it after use.
+
+  Production HIOBuy API Key only; scope supplier_inquiry:read. HIOBuy administration enables the App and provisions its V2 binding. The App is derived from the Key: omit external_app_id and never send X-External-App-Id or HIOAsk credentials. All calls belong on your backend; enforce your own end-user ownership. Static PNG/JPEG/WebP uploads are available with image permission; new video uploads remain unavailable. Images are at most 10 MiB, with width and height each at most 2400 pixels; resize proportionally before upload because this public API does not auto-resize.
+
+  **Key scopes**  `supplier_inquiry:read`
+
+  **Local values**  `conversation_id`
+
+  **Success**  `200` Success
+
+  Response fields include `data`, `data.id`, `data.external_app_id`, `data.external_conversation_id`, `data.external_user_id`, `data.language`, `data.context`, `data.status`.
+
+  [API guide](https://hiobuy.com/en/api-docs/supplier-inquiry-list) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/ask/conversations/{{conversation_id}}
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Get a conversation.resources/examples
+order: 4000

@@ -1,0 +1,84 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Register an inbound parcel` in your private environment. Clear it after use.
+
+  Register a parcel before it reaches the warehouse. Save the returned package ID to track or cancel this notice.
+
+  Returns package_id (pkg_*). Same ID is used for package list/detail; there is no separate inbound_id.
+
+  **Key scopes**  `shipment:create`
+
+  **Local values**  `idempotency_key`, `tracking_number`, `external_order_id`
+
+  Use a fresh idempotency key for each logical operation. Reuse it only when retrying the same payload. Check the current state before retrying a payment.
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `tracking_number` | string | Required | Carrier tracking number for the parcel. |
+  | `carrier` | string | Example | Example: `YTO` |
+  | `package_count` | integer | Example | Example: `1` |
+  | `total_value` | number | Example | Example: `128.5` |
+  | `currency` | string | Example | Example: `CNY` |
+  | `external_order_id` | string | Example | Keep the same reference when checking or retrying this order. |
+  | `supplier_order_id` | string | Example | Example: `1688-xxx` |
+  | `remark` | string | Example | Short note to accompany this operation. |
+  | `sender` | object | Example | Example: `name, phone, country_code, province` |
+  | `items` | array | Required | Review the individual entries in the JSON body before sending. |
+  | `services` | array | Example | Example: `list of 1` |
+
+  **Success**  `201` package_id + PENDING status
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-inbounds) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/inbounds/create
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+  - key: Idempotency-Key
+    value: "{{idempotency_key}}"
+    description: Recommended for safe retries. Reusing a key with the same request replays the original result; reusing it with a different request returns 409.
+body:
+  type: json
+  content: |-
+    {
+      "tracking_number": "{{tracking_number}}",
+      "carrier": "YTO",
+      "package_count": 1,
+      "total_value": 128.5,
+      "currency": "CNY",
+      "external_order_id": "{{external_order_id}}",
+      "supplier_order_id": "1688-xxx",
+      "remark": "fragile",
+      "sender": {
+        "name": "Zhang San",
+        "phone": "13800000000",
+        "country_code": "CN",
+        "province": "Zhejiang",
+        "city": "Hangzhou",
+        "district": "Yuhang",
+        "postcode": "310000",
+        "address": "…"
+      },
+      "items": [
+        {
+          "name": "Cotton T-Shirt",
+          "quantity": "2",
+          "unit_price": "64.25",
+          "currency": "CNY",
+          "hs_code": "610910",
+          "image_url": "https://example.com/t.jpg"
+        }
+      ],
+      "services": [
+        {
+          "service_code": "photo",
+          "quantity": 1
+        }
+      ]
+    }
+examples: ./.resources/Register an inbound parcel.resources/examples
+order: 2000

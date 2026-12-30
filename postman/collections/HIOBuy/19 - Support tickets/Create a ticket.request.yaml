@@ -1,0 +1,43 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Create a ticket` in your private environment. Clear it after use.
+
+  Production tickets and replies persist per application. Sandbox tickets use temporary test data. Tickets are not automatically forwarded to support staff. An API success does not confirm delivery to support staff. Contact support@hiobuy.com for production assistance.
+
+  **Key scopes**  `support:write`
+
+  **Local values**  `package_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `category` | string | Required | Example: `PACKAGE` |
+  | `subject` | string | Required | Example: `Package received with missing items` |
+  | `priority` | string | Example | Example: `NORMAL` |
+  | `related_resource` | object | Example | Example: `type, id` |
+  | `message` | string | Required | Customer-facing ticket text. |
+
+  **Success**  `201` Ticket created (tkt_*)
+
+  [API guide](https://hiobuy.com/en/api-docs/support-tickets) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/support/tickets
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "category": "PACKAGE",
+      "subject": "Package received with missing items",
+      "priority": "NORMAL",
+      "related_resource": {
+        "type": "PACKAGE",
+        "id": "{{package_id}}"
+      },
+      "message": "The package should contain 10 items, but only 8 items were received."
+    }
+examples: ./.resources/Create a ticket.resources/examples
+order: 2000

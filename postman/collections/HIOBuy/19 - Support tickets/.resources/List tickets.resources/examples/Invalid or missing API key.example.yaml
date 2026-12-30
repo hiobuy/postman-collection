@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/support/tickets?page=1&page_size=10
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: status
+      value: ""
+      disabled: true
+      description: Optional filter.
+    - key: page
+      value: "1"
+      description: Optional filter.
+    - key: page_size
+      value: "10"
+      description: Optional filter.
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

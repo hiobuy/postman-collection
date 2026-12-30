@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/orders/poizon/cancel
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+    - key: Idempotency-Key
+      value: "{{idempotency_key}}"
+      description: Recommended for cancellation. Use a new key for each logical cancellation and reuse it for retries. Same key + same request replays the stored response; different parameters return 409. If the upstream result is uncertain, check order status before taking further action.
+  body:
+    type: json
+    content: |-
+      {
+        "order_id": "{{order_id}}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "poizon",
+        "order_id": "1234567890",
+        "request_id": "req_example",
+        "success": true
+      }
+order: 1000

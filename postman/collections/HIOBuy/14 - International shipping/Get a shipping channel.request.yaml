@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Get a shipping channel` in your private environment. Clear it after use.
+
+  Returns one channel using exactly the same normalized fields as an item from the channel list under the same filters. Reference rate cards are included by default; channel rules are omitted by default. Use include=regions,services,rate_cards,rules to select expansions explicitly. A channel that is missing, not visible to the bound warehouse, or excluded by country_code returns CHANNEL_NOT_FOUND.
+
+  **Local values**  `shipping_channel_code`
+
+  **Success**  `200` A single normalized channel object, identical to a matching list item
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-shipping-channels) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/shipping/channels/{{shipping_channel_code}}
+method: GET
+headers:
+  Accept: application/json
+  Language: en
+queryParams:
+  - key: country_code
+    value: ""
+    disabled: true
+    description: Optional ISO 3166-1 alpha-2 destination filter
+  - key: include
+    value: ""
+    disabled: true
+    description: "Comma-separated expansions: regions, services, rate_cards, rules"
+examples: ./.resources/Get a shipping channel.resources/examples
+order: 1000

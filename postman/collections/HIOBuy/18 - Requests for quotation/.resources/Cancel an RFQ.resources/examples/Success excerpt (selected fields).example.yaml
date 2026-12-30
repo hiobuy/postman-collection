@@ -1,0 +1,43 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ask/rfqs/{{rfq_id}}/cancel
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+    - key: Idempotency-Key
+      value: "{{idempotency_key}}"
+      description: Use the same key and payload on retries. A changed payload returns 409.
+  body:
+    type: json
+    content: |-
+      {
+        "version": 1,
+        "reason": "Requirements changed"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": "22222222-2222-4222-8222-222222222222",
+          "external_ref": "rfq-example-001",
+          "status": "cancelled",
+          "version": 2,
+          "requirement": {
+            "title": "Custom cotton tote bag",
+            "quantity": 500,
+            "unit": "pcs",
+            "destination": "US",
+            "specs": "Natural cotton canvas, two-color logo."
+          }
+        }
+      }
+order: 1000

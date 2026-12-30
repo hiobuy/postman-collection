@@ -1,5 +1,14 @@
 $kind: http-request
-description: Read approximate usage across all production keys for this app since midnight UTC. `summary.billable_units` measures weighted API usage and can differ from `summary.total_requests`. Recent requests may take time to appear.
+description: |-
+  Read approximate usage across all production keys for this app since midnight UTC. `summary.billable_units` measures weighted API usage and can differ from `summary.total_requests`. Recent requests may take time to appear.
+
+  Free, read-only endpoint using a normal Production Bearer API key; no additional operation scope or marketplace authorization is required. Returns today's production usage across all keys of this app, from 00:00 UTC until the query. Query parameters cannot select another app, date, or environment. Consumes 0 billable units and is excluded from API usage totals, including repeated polling; audit logs may still record the request with 0 units. Available even after marketplace quota is exhausted. Request logs are persisted asynchronously, so results are approximate and can lag recent requests.
+
+  **Success**  `200` Approximate current-app usage for the UTC calendar day
+
+  Response fields include `app_id`, `environment`, `date`, `timezone`, `generated_at`, `resets_at`, `approximate`, `summary`, `request_id`.
+
+  [API guide](https://hiobuy.com/en/api-docs/rate-limits) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
 url: https://api.hiobuy.com/v1/usage/today
 method: GET
 headers:

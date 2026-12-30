@@ -1,0 +1,42 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Find products by seller` in your private environment. Clear it after use.
+
+  1688 uses querySellerOfferList and seller_open_id. Weidian uses vdian.item.getItemsForBuyer and shop_id, with optional item/update/category filters. Weidian supports response_format=upstream for the complete SKU and category payload.
+
+  **Key scopes**  `product:search`
+
+  **Local values**  `seller_open_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `1688`, `weidian` |
+  | `seller_open_id` | string | Example | 1688 sellerOpenId; accepted as a Weidian shop_id alias |
+  | `keyword` | string | Example | Optional in-shop keyword filter |
+  | `page` | integer | Example | Page number, starting at 1. |
+  | `page_size` | integer | Example | Maximum number of records to request per page. |
+
+  **Success**  `200` standard: StandardProductListResponse; upstream: unmodified vendor JSON in UpstreamApiResponse (no rating_start)
+
+  Response fields include `channel`, `keyword`, `page`, `page_size`, `total`, `request_id`, `seller_open_id`, `has_next`, `next_cursor`, `items`.
+
+  [API guide](https://hiobuy.com/en/api-docs/product-advanced) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/seller/search
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "seller_open_id": "{{seller_open_id}}",
+      "keyword": "jacket",
+      "page": 1,
+      "page_size": 20
+    }
+examples: ./.resources/Find products by seller.resources/examples
+order: 6000

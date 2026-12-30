@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Get a Wangwang chat URL` in your private environment. Clear it after use.
+
+  Returns a URL to open Wangwang chat for the given openUid. Manual use only; do not batch. Requires app-scoped 1688 channel access, managed by HIOBuy for new integrations; personal OAuth applies only to eligible legacy accounts.
+
+  **Key scopes**  `order:read`
+
+  **Local values**  `open_uid`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `open_uid` | string | Required | Chat target openUid (maps to upstream toOpenUid) |
+
+  **Success**  `200` wangwang_url to open chat for open_uid
+
+  [API guide](https://hiobuy.com/en/api-docs/products) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/accounts/openuid/wangwang-url
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "open_uid": "{{open_uid}}"
+    }
+examples: ./.resources/Get a Wangwang chat URL.resources/examples
+order: 3000

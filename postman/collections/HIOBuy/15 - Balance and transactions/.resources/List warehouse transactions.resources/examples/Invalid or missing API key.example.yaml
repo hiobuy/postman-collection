@@ -1,0 +1,57 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/fulfillment/transactions?page=1&page_size=10
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: type
+      value: ""
+      disabled: true
+      description: "Exact single value: CREDIT | DEBIT | REFUND | ADJUSTMENT"
+    - key: category
+      value: ""
+      disabled: true
+      description: "Exact single value: TOP_UP | PROCUREMENT | SHIPPING | VALUE_ADDED_SERVICE | RETURN | STORAGE | TRANSFER | REFUND | MANUAL_ADJUSTMENT | OTHER"
+    - key: invoice_status
+      value: ""
+      disabled: true
+      description: "Exact single value: NOT_INVOICED | AVAILABLE | INVOICE_PENDING | INVOICED"
+    - key: related_resource_type
+      value: ""
+      disabled: true
+      description: "Exact single value: PACKAGE | SHIPMENT | RETURN | SERVICE_REQUEST | INBOUND"
+    - key: related_resource_id
+      value: ""
+      disabled: true
+      description: Exact related resource id
+    - key: created_from
+      value: ""
+      disabled: true
+      description: created_at >= (ISO-8601)
+    - key: created_to
+      value: ""
+      disabled: true
+      description: created_at <= (ISO-8601)
+    - key: page
+      value: "1"
+      description: Optional filter.
+    - key: page_size
+      value: "10"
+      description: Optional filter.
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

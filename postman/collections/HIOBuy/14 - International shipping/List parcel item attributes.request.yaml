@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `List parcel item attributes` in your private environment. Clear it after use.
+
+  List shipment item attributes.
+
+  **Key scopes**  `warehouse:read`
+
+  **Success**  `200` Attribute catalog
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-shipments) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/fulfillment/shipments/item-attributes?language=en
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: language
+    value: en
+    description: Display language for localized labels (default en)
+  - key: destination_country_code
+    value: ""
+    disabled: true
+    description: Optional filter.
+  - key: shipping_channel_code
+    value: ""
+    disabled: true
+    description: Optional filter.
+examples: ./.resources/List parcel item attributes.resources/examples
+order: 2000

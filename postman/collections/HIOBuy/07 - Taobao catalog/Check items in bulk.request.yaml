@@ -1,0 +1,39 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Check items in bulk` in your private environment. Clear it after use.
+
+  Billable weight: **2** units.
+
+  **Key scopes**  `product:detail`
+
+  **Local values**  `taobao_item_id`, `sku_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Example | Allowed values include `taobao` |
+  | `items` | array | Required | Review the individual entries in the JSON body before sending. |
+
+  **Success**  `200` Success
+
+  [API guide](https://hiobuy.com/en/api-docs/products) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/batch-check
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "taobao",
+      "items": [
+        {
+          "item_id": "{{taobao_item_id}}",
+          "sku_id": "{{sku_id}}"
+        }
+      ]
+    }
+examples: ./.resources/Check items in bulk.resources/examples
+order: 1000

@@ -1,0 +1,101 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/orders/manual
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+    Idempotency-Key: "{{idempotency_key}}"
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "manual",
+        "external_order_id": "{{external_order_id}}",
+        "source_platform": "jd",
+        "seller_name": "Seller A",
+        "domestic_shipping_fee": 800,
+        "currency": "CNY",
+        "monetary_unit": "CNY_minor",
+        "language": "en",
+        "remark": "Please ship together",
+        "items": [
+          {
+            "item_ref": "I001",
+            "product_url": "https://example.com/item1",
+            "product_name": "Wireless Mouse",
+            "specification": "Black",
+            "unit_price": 3500,
+            "quantity": 2,
+            "product_image": null,
+            "remark": ""
+          }
+        ]
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "manual",
+        "success": true,
+        "order_id": "WH10001",
+        "order_sn": "HB202610160001",
+        "external_order_id": "EXT-10001",
+        "source_platform": "jd",
+        "seller_name": "Seller A",
+        "status": "wait_payment",
+        "currency": "CNY",
+        "monetary_unit": "CNY_minor",
+        "total": {
+          "merchandise": {
+            "amount": 7000,
+            "currency": "CNY"
+          },
+          "shipping": {
+            "amount": 800,
+            "currency": "CNY"
+          },
+          "procurement_fee": {
+            "amount": 390,
+            "currency": "CNY"
+          },
+          "payment": {
+            "amount": 8190,
+            "currency": "CNY"
+          }
+        },
+        "order_list": [
+          {
+            "order_id": "WH10001",
+            "shipping": {
+              "amount": 800,
+              "currency": "CNY"
+            },
+            "lines": [
+              {
+                "item_ref": "I001",
+                "sub_order_id": "WI10001",
+                "title": "Wireless Mouse",
+                "spec_title": "Black",
+                "quantity": 2,
+                "unit_price": {
+                  "amount": 3500,
+                  "currency": "CNY"
+                },
+                "line_total": {
+                  "amount": 7000,
+                  "currency": "CNY"
+                }
+              }
+            ]
+          }
+        ],
+        "failed_offers": [],
+        "request_id": "req_example"
+      }
+order: 1000

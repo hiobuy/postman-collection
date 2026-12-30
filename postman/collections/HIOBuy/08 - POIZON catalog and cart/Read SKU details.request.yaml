@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Read SKU details` in your private environment. Clear it after use.
+
+  Fetch detailed POIZON SKUs for a `dwSpuId` via `/product/querySkuDetail`.
+
+  **Key scopes**  `product:detail`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `dw_spu_id` | string | Required | Example: `81293` |
+  | `dw_sku_ids` | array | Example | Example: `list of 1` |
+
+  **Success**  `200` POIZON B2B OpenAPI response envelope with request_id
+
+  Response fields include `channel`, `request_id`.
+
+  [API guide](https://hiobuy.com/en/api-docs/poizon) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/poizon/sku-detail
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "dw_spu_id": "81293",
+      "dw_sku_ids": [
+        "91024"
+      ]
+    }
+examples: ./.resources/Read SKU details.resources/examples
+order: 2000

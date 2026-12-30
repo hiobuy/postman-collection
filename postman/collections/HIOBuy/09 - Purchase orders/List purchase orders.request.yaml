@@ -1,0 +1,48 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `List purchase orders` in your private environment. Clear it after use.
+
+  Change the sample time window. Keep one channel per request and page through results before advancing the window.
+
+  Unified read-only buyer/procurement order list for 1688, Taobao, Weidian and POIZON; requires order:read, plan quota and the app's managed account or eligible retained legacy buyer authorization. New applications do not authorize a personal marketplace account. Use start_time/end_time (yyyy-MM-dd HH:mm:ss), time_type and timezone instead of vendor-specific time names. Default time_type=updated, timezone=Asia/Shanghai; created is supported for 1688, Weidian and POIZON. Both friendly bounds are required; conflicting field families return 400.
+
+  **Key scopes**  `order:read`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Example | Allowed values include `1688`, `taobao`, `weidian`, `poizon` |
+  | `start_time` | string | Example | Range start in timezone. Must be paired with end_time. |
+  | `end_time` | string | Example | Range end in timezone. Must be paired with start_time and not precede it. |
+  | `time_type` | string | Example | updated for all four channels; created for 1688, Weidian and POIZON. Taobao created queries return UNSUPPORTED_TIME_FILTER, never update-time results disguised as creation-time results. |
+  | `timezone` | string | Example | IANA timezone for friendly date strings. UTC is also supported. Nonexistent/ambiguous DST wall times return 400. Legacy native dates retain native semantics. |
+  | `page_no` | integer | Example | Unified 1-based page. Keep the same range while advancing pages. |
+  | `page_size` | integer | Example | Default 20 for 1688/Taobao/POIZON, 50 for Weidian. |
+  | `response_format` | string | Example | Response shape: "standard" (default) returns HIOBuy unified models; "upstream" returns vendor raw JSON in `upstream` (see UpstreamApiResponse). |
+
+  **Success**  `200` Unified list or vendor envelope, depending on response_format.
+
+  Response fields include `channel`, `page_no`, `page`, `page_size`, `total`, `has_next`, `orders`, `query`, `request_id`.
+
+  [API guide](https://hiobuy.com/en/api-docs/order-detail) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/list
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "taobao",
+      "start_time": "2026-10-01 00:00:00",
+      "end_time": "2026-10-12 23:59:59",
+      "time_type": "updated",
+      "timezone": "Asia/Shanghai",
+      "page_no": 1,
+      "page_size": 50,
+      "response_format": "standard"
+    }
+examples: ./.resources/List purchase orders.resources/examples
+order: 5000

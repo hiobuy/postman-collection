@@ -1,0 +1,40 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Read a product pool page` in your private environment. Clear it after use.
+
+  Pull products from 1688 offer pool (pool.product.pull).
+
+  **Key scopes**  `product:search`
+
+  **Local values**  `offer_pool_id`, `task_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `1688` |
+  | `offer_pool_id` | string | Required | Pool ID from business partner |
+  | `task_id` | string | Required | Same task_id for all pages of one pool sync |
+  | `page` | integer | Example | Page number, starting at 1. |
+  | `page_size` | integer | Example | Maximum number of records to request per page. |
+
+  **Success**  `200` Pool product offer IDs
+
+  [API guide](https://hiobuy.com/en/api-docs/products) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/pool/pull
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "offer_pool_id": "{{offer_pool_id}}",
+      "task_id": "{{task_id}}",
+      "page": 1,
+      "page_size": 10
+    }
+examples: ./.resources/Read a product pool page.resources/examples
+order: 9000

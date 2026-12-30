@@ -1,0 +1,57 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/orders/taobao/preview
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "receiver": {
+          "name": "Lin",
+          "mobile": "13800000000",
+          "province": "Shanghai",
+          "city": "Shanghai",
+          "address": "88 Example Road",
+          "district": "Pudong"
+        },
+        "lines": [
+          {
+            "id": "mi_example",
+            "spec_id": "54121",
+            "quantity": 1
+          }
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "taobao",
+        "success": true,
+        "total": {
+          "merchandise": {
+            "currency": "CNY",
+            "amount": 4200
+          },
+          "shipping": {
+            "currency": "CNY",
+            "amount": 800
+          },
+          "payment": {
+            "currency": "CNY",
+            "amount": 5000
+          }
+        },
+        "monetary_unit": "CNY_minor",
+        "unavailable_lines": [],
+        "request_id": "req_example"
+      }
+order: 1000

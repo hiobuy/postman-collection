@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Check available credits` in your private environment. Clear it after use.
+
+  Uses the independent App metadata RPM budget, shared with Credits pricing, estimates, ledger and workspace metadata requests. It does not consume AI task creation RPM.
+
+  **Key scopes**  `product:translate`
+
+  **Local values**  `shop_domain`
+
+  **Success**  `200` Current workspace balance
+
+  Response fields include `request_id`, `workspace_id`, `shop`, `currency`, `credits_balance`, `gift_credits_balance`, `paid_credits_balance`, `gift_expires_at`.
+
+  [API guide](https://hiobuy.com/en/api-docs/commerce-ai) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/ai/credits
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+  - key: X-Shop-Domain
+    value: "{{shop_domain}}"
+    description: Billing account domain, not workspace_id or the Portal organization Workspace. Discover this App's prepaid account shop using GET /v1/ai/account with only its API Key, or copy the exact value from this App's HTTP example. Keep it identical on estimates, execution, polling and balance reads. A different domain selects a different account; it does not move the prepaid balance. Existing merchant integrations keep their own store domain.
+examples: ./.resources/Check available credits.resources/examples
+order: 3000

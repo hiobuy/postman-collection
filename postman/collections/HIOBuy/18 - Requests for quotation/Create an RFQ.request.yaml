@@ -1,0 +1,55 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Create an RFQ` in your private environment. Clear it after use.
+
+  Use a unique external reference for each business request. Save the RFQ ID and version returned by the server.
+
+  Use a server-side HIOBuy production API Key with rfq:write. HIOBuy derives the App from the Key. HIOBuy grants RFQ scopes by invitation in the App admin settings. RFQ access also requires HIOAsk App opt-in. Requires specs, an HTTPS reference URL or an authorized conversation image. Creates or links an ordinary conversation. Same App and external_ref with a changed payload returns RFQ_EXTERNAL_REF_CONFLICT. Applications must enforce customer ownership of every RFQ. JSON limit 64 KiB.
+
+  **Key scopes**  `rfq:write`
+
+  **Local values**  `idempotency_key`
+
+  Use a fresh idempotency key for each logical operation. Reuse it only when retrying the same payload. Check the current state before retrying a payment.
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `external_ref` | string | Example | Example: `rfq-example-001` |
+  | `external_user_id` | string | Example | Stable user identifier from your system. Avoid personal details. |
+  | `language` | string | Example | Language code for translated content. |
+  | `requirement` | object | Required | Include title, quantity, unit and destination. |
+
+  **Success**  `200` Success or idempotent replay · `201` Created
+
+  Response fields include `data`, `data.id`, `data.number`, `data.external_ref`, `data.external_user_id`, `data.external_batch_ref`, `data.batch_id`, `data.status`.
+
+  [API guide](https://hiobuy.com/en/api-docs/rfq) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/ask/rfqs
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+  - key: Idempotency-Key
+    value: "{{idempotency_key}}"
+    description: Use the same key and payload on retries. A changed payload returns 409.
+body:
+  type: json
+  content: |-
+    {
+      "external_ref": "rfq-example-001",
+      "external_user_id": "customer-example-42",
+      "language": "en",
+      "requirement": {
+        "title": "Custom cotton tote bag",
+        "quantity": 500,
+        "unit": "pcs",
+        "destination": "US",
+        "specs": "Natural cotton canvas, two-color logo."
+      }
+    }
+examples: ./.resources/Create an RFQ.resources/examples
+order: 1000

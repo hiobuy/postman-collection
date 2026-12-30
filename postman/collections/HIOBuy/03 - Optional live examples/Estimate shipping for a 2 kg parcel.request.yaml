@@ -1,5 +1,26 @@
 $kind: http-request
-description: Estimate a 2 kg parcel measuring 30 × 20 × 10 cm for US ZIP code 90001. Requires a connected warehouse and `shipment:create`. Inspect `warnings` and `completeness`. Amounts in `CNY_minor` are hundredths of a yuan. A missing total means the quote is incomplete. Warehouse measurement and review determine the final amount.
+description: |-
+  Estimate a 2 kg parcel measuring 30 × 20 × 10 cm for US ZIP code 90001. Requires a connected warehouse and `shipment:create`. Inspect `warnings` and `completeness`. Amounts in `CNY_minor` are hundredths of a yuan. A missing total means the quote is incomplete. Warehouse measurement and review determine the final amount.
+
+  Declared-data estimate supporting either a single-package shorthand or an explicit packages array. Use KG for weight and CM for dimensions; do not combine the two request forms. Channel, region, service, money, and billing terminology matches GET /v1/fulfillment/shipping/channels. A complete quote is still subject to warehouse measurement and review.
+
+  **Key scopes**  `shipment:create`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `destination` | object | Example | Use the delivery region for this estimate. |
+  | `weight_kg` | number | Required | Parcel weight in kilograms. |
+  | `length_cm` | number | Example | Outer length in centimeters. |
+  | `width_cm` | number | Example | Outer width in centimeters. |
+  | `height_cm` | number | Example | Outer height in centimeters. |
+
+  **Success**  `200` Normalized complete, partial, review-required, and unavailable quote options
+
+  Response fields include `success`, `estimate_type`, `completeness`, `warnings`, `quotes`, `monetary_unit`, `generated_at`, `request_id`, `disclaimer`.
+
+  [API guide](https://hiobuy.com/en/api-docs/fulfillment-freight-estimate) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
 url: https://api.hiobuy.com/v1/fulfillment/shipping/quotes
 method: POST
 headers:
@@ -28,4 +49,5 @@ scripts:
         pm.expect(data.error).to.be.undefined;
       });
     language: text/javascript
+examples: ./.resources/Estimate shipping for a 2 kg parcel.resources/examples
 order: 3000

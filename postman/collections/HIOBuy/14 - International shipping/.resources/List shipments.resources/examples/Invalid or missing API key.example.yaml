@@ -1,0 +1,41 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/fulfillment/shipments?page=1&page_size=10
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: status
+      value: ""
+      disabled: true
+      description: "Comma-separated or repeated shipment status CODEs: PENDING, WAIT_PAYMENT, WAIT_SHIP, SHIPPED, SIGNED, CANCELLED. Warehouse index commonly filters PENDING, WAIT_SHIP, SHIPPED, SIGNED."
+    - key: created_from
+      value: ""
+      disabled: true
+      description: Created-at lower bound (YYYY-MM-DD or datetime). Maps to warehouse create_from.
+    - key: created_to
+      value: ""
+      disabled: true
+      description: Created-at upper bound. Maps to warehouse create_to.
+    - key: page
+      value: "1"
+      description: Optional filter.
+    - key: page_size
+      value: "10"
+      description: Optional filter.
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

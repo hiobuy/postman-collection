@@ -1,0 +1,34 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Upload a product image` in your private environment. Clear it after use.
+
+  Returns image_id for 1688/Taobao search-by-image, or image_url for Weidian refundVoucher. Weidian accepts jpg/jpeg/png/gif up to 3MB. Billable weight: **2** units.
+
+  **Key scopes**  `product:search`
+
+  **Local values**  `image_base64`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `1688`, `taobao`, `weidian` |
+  | `image_base64` | string | Example | Base64 image (data URL prefix supported). Required for Taobao and Weidian. Request body max 6MB. |
+
+  **Success**  `200` Success
+
+  [API guide](https://hiobuy.com/en/api-docs/product-upload-image) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/upload-image
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "image_base64": "{{image_base64}}"
+    }
+examples: ./.resources/Upload a product image.resources/examples
+order: 4000

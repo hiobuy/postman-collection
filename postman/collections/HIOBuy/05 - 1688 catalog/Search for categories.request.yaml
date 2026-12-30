@@ -1,0 +1,34 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Search for categories` in your private environment. Clear it after use.
+
+  1688 category lookup by name (getByKeyword).
+
+  **Key scopes**  `product:search`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `1688` |
+  | `language` | string | Required | Language code for translated content. |
+  | `category_name` | string | Required | Fuzzy category name (cateName) |
+
+  **Success**  `200` Category translation list
+
+  [API guide](https://hiobuy.com/en/api-docs/product-1688-categories) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/categories/search
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "language": "en",
+      "category_name": "backpack"
+    }
+examples: ./.resources/Search for categories.resources/examples
+order: 4000

@@ -1,0 +1,34 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Find similar Taobao items` in your private environment. Clear it after use.
+
+  Billable weight: **2** units. Pass a **fresh** Taobao `id` / `mi_id` — it rotates periodically and must not be cached long-term.
+
+  **Key scopes**  `product:search`
+
+  **Local values**  `taobao_item_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Example | Example: `taobao` |
+  | `id` | string | Example | Example: `{{taobao_item_id}}` |
+
+  **Success**  `200` Success
+
+  [API guide](https://hiobuy.com/en/api-docs/product-advanced) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/similar
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "taobao",
+      "id": "{{taobao_item_id}}"
+    }
+examples: ./.resources/Find similar Taobao items.resources/examples
+order: 7000

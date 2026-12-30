@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/fulfillment/shipping/channels/{{shipping_channel_code}}
+  method: GET
+  headers:
+    Accept: application/json
+    Language: en
+  queryParams:
+    - key: country_code
+      value: ""
+      disabled: true
+      description: Optional ISO 3166-1 alpha-2 destination filter
+    - key: include
+      value: ""
+      disabled: true
+      description: "Comma-separated expansions: regions, services, rate_cards, rules"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "code": "US-SEA",
+        "name": "US Ocean",
+        "status": "ACTIVE"
+      }
+order: 1000

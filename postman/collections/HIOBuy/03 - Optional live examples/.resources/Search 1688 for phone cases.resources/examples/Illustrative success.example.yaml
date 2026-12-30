@@ -1,0 +1,65 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/products/search
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "1688",
+        "keyword": "phone case",
+        "page": 1,
+        "page_size": 5,
+        "language": "en"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "request_id": "req_example_rating",
+        "channel": "1688",
+        "keyword": "phone case",
+        "page": 1,
+        "page_size": 5,
+        "total": 120,
+        "has_next": true,
+        "items": [
+          {
+            "id": "1234567890",
+            "channel": "1688",
+            "source_product_id": "1234567890",
+            "source_url": "https://detail.1688.com/offer/1234567890.html",
+            "title": {
+              "original": "手机壳",
+              "translated": "Phone case",
+              "language": "en"
+            },
+            "price": {
+              "original_currency": "CNY",
+              "original_amount": 5.45,
+              "display_currency": "CNY",
+              "display_amount": 5.45
+            },
+            "image": "https://example.com/product.jpg",
+            "seller": {
+              "name": "Example seller"
+            },
+            "trade_score": "4.8"
+          }
+        ],
+        "rating_filter": {
+          "rating_start": 4,
+          "scope": "current_page",
+          "source_count": 20,
+          "returned_count": 1
+        }
+      }
+order: 1000

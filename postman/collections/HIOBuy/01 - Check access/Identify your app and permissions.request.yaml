@@ -1,5 +1,14 @@
 $kind: http-request
-description: Check which application owns the current API key. `app.authorized_channels` reports connected marketplaces. Review `api_key.scopes` before enabling live requests. This lookup requires no extra operation scope.
+description: |-
+  Check which application owns the current API key. `app.authorized_channels` reports connected marketplaces. Review `api_key.scopes` before enabling live requests. This lookup requires no extra operation scope.
+
+  Uses the normal Bearer API key. No additional operation scope is required. Consumes no marketplace quota and is excluded from API usage totals; request logs record 0 billable units. Returns only this key's app. Authorized channels reflect the app's current marketplace authorization state, not merely enabled channels. Last-used times are best-effort UTC database timestamps and may include or lag the current request.
+
+  **Success**  `200` Current app and API key metadata
+
+  Response fields include `app`, `api_key`, `request_id`.
+
+  [API guide](https://hiobuy.com/en/api-docs/authentication) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
 url: https://api.hiobuy.com/v1/app
 method: GET
 headers:

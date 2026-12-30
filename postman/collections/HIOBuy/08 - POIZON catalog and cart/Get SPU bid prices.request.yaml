@@ -1,0 +1,34 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Get SPU bid prices` in your private environment. Clear it after use.
+
+  Batch query POIZON SKU lowest bid prices by `dwSpuId` list via `/product/querySpuBidPrice`.
+
+  **Key scopes**  `product:search`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `dw_spu_ids` | array | Required | POIZON dwSpuId list (alias: dwSpuIds, spu_ids). |
+
+  **Success**  `200` POIZON B2B OpenAPI response envelope with request_id
+
+  Response fields include `channel`, `request_id`.
+
+  [API guide](https://hiobuy.com/en/api-docs/poizon) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/poizon/spu-bid-price
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "dw_spu_ids": [
+        "81293"
+      ]
+    }
+examples: ./.resources/Get SPU bid prices.resources/examples
+order: 3000

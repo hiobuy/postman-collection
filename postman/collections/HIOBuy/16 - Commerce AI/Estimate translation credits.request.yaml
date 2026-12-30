@@ -1,0 +1,47 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Estimate translation credits` in your private environment. Clear it after use.
+
+  For text.translate provide texts (or text/source_text_list) and target_language exactly as for execution. Each string is trimmed, UTF-16 lengths are summed, and units=ceil(total/1000), minimum one for a valid request. Client count cannot override text units. Other features use count. Only the four public V1 features are described here.
+
+  **Key scopes**  `product:translate`
+
+  **Local values**  `shop_domain`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `feature` | string | Required | Allowed values include `text.translate`, `image.remove_chinese_text`, `image.replace_chinese_text`, `image.background` |
+  | `texts` | array | Example | Input strings, in the order you want them translated. |
+  | `source_language` | string | Example | Language of the original text. |
+  | `target_language` | string | Example | Requested output language. |
+
+  **Success**  `200` Affordability snapshot; no reservation or provider call
+
+  Response fields include `request_id`, `feature`, `count`, `unit_credits`, `credits_required`, `credits_balance`, `can_afford`, `credits_shortfall`.
+
+  [API guide](https://hiobuy.com/en/api-docs/commerce-ai) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/ai/credits/estimate
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+  - key: X-Shop-Domain
+    value: "{{shop_domain}}"
+    description: Billing account domain, not workspace_id or the Portal organization Workspace. Discover this App's prepaid account shop using GET /v1/ai/account with only its API Key, or copy the exact value from this App's HTTP example. Keep it identical on estimates, execution, polling and balance reads. A different domain selects a different account; it does not move the prepaid balance. Existing merchant integrations keep their own store domain.
+body:
+  type: json
+  content: |-
+    {
+      "feature": "text.translate",
+      "texts": [
+        "夏季纯棉短袖T恤"
+      ],
+      "source_language": "zh",
+      "target_language": "en"
+    }
+examples: ./.resources/Estimate translation credits.resources/examples
+order: 4000

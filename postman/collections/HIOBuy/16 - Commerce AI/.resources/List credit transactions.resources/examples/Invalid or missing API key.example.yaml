@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ai/credits/transactions?limit=10
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: X-Shop-Domain
+      value: "{{shop_domain}}"
+      description: Billing account domain, not workspace_id or the Portal organization Workspace. Discover this App's prepaid account shop using GET /v1/ai/account with only its API Key, or copy the exact value from this App's HTTP example. Keep it identical on estimates, execution, polling and balance reads. A different domain selects a different account; it does not move the prepaid balance. Existing merchant integrations keep their own store domain.
+  queryParams:
+    - key: limit
+      value: "10"
+      description: Optional filter.
+    - key: before
+      value: ""
+      disabled: true
+      description: pagination.next_cursor
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

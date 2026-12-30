@@ -1,0 +1,19 @@
+$kind: collection
+description: Start with a keyword or a product URL. Copy a returned item ID into detail, then select a variant. Keep image IDs on the same marketplace.
+scripts:
+  - type: http:beforeRequest
+    code: |-
+      const allowed = pm.environment.get("HIOBUY_RUN_REQUEST");
+      if (allowed !== pm.info.requestName) {
+        console.warn("Skipped. Set HIOBUY_RUN_REQUEST to the exact request name in your private environment.");
+        pm.execution.skipRequest();
+      } else {
+        const source = JSON.stringify(pm.request.toJSON());
+        const missing = [...source.matchAll(/[{][{]([a-zA-Z0-9_]+)[}][}]/g)].map(m => m[1]).filter(k => !String(pm.environment.get(k) || "").trim());
+        if (missing.length) {
+          console.warn("Missing local environment values", [...new Set(missing)]);
+          pm.execution.skipRequest();
+        }
+      }
+    language: text/javascript
+order: 4000

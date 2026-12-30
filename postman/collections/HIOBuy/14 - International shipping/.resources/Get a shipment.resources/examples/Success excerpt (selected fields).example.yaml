@@ -1,0 +1,24 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/fulfillment/shipments/{{shipment_id}}?language=en
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: language
+      value: en
+      description: Display language for localized labels (default en)
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "107",
+        "status": "WAIT_PAYMENT",
+        "timeline": []
+      }
+order: 1000

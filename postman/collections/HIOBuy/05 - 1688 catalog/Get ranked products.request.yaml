@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Get ranked products` in your private environment. Clear it after use.
+
+  1688 product rank list (product.topList.query).
+
+  **Key scopes**  `product:search`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `1688` |
+  | `rank_id` | string | Required | Rank id (category id) |
+  | `rank_type` | string | Required | complex  /  hot  /  goodPrice (see 1688 cross-border guide) |
+  | `limit` | integer | Required | Example: `10` |
+
+  **Success**  `200` Rank list with products
+
+  [API guide](https://hiobuy.com/en/api-docs/product-advanced) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/top-list
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "rank_id": "1111",
+      "rank_type": "complex",
+      "limit": 10
+    }
+examples: ./.resources/Get ranked products.resources/examples
+order: 6000

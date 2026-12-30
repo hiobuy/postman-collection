@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ask/conversations/{{conversation_id}}/messages
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+    - key: Idempotency-Key
+      value: "{{idempotency_key}}"
+      description: Scoped to client, App and route; changed payload returns 409.
+  body:
+    type: json
+    content: |-
+      {
+        "client_message_id": "{{client_message_id}}",
+        "type": "text",
+        "content": "Can the supplier provide neutral packaging?"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "type": "text",
+          "content": "Can the supplier provide neutral packaging?",
+          "sender_type": "customer"
+        }
+      }
+order: 1000

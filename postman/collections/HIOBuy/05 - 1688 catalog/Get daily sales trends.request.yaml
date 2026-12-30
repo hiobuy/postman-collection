@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Get daily sales trends` in your private environment. Clear it after use.
+
+  Update the date range before sending. Use yyyyMMdd for both dates.
+
+  **Key scopes**  `product:search`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `1688` |
+  | `product_id` | string | Required | 1688 offerId |
+  | `start_date` | string | Required | Start date yyyyMMdd |
+  | `end_date` | string | Required | End date yyyyMMdd (max 90-day span) |
+
+  **Success**  `200` Daily sales trend points
+
+  [API guide](https://hiobuy.com/en/api-docs/product-advanced) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/daily-sales-trend
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "product_id": "554456348334",
+      "start_date": "20260901",
+      "end_date": "20260903"
+    }
+examples: ./.resources/Get daily sales trends.resources/examples
+order: 7000

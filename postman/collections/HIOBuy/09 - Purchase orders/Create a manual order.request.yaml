@@ -1,0 +1,68 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Create a manual order` in your private environment. Clear it after use.
+
+  All money fields are in fen. For example, 800 means CNY 8.00. Use one platform and one seller.
+
+  One Channel, One Seller, One Order. Production API key, order:create scope, warehouse fulfillment and an active app warehouse binding are required. Allowed source_platform values are jd, pinduoduo, poizon and goofish (Goofish/Xianyu). HIOBuy cannot verify product authenticity. Returns and exchanges are not supported for Goofish (Xianyu) purchases. Warehouse must accept and preserve source_platform=goofish before use. seller_name is a display declaration, not trusted ownership evidence.
+
+  **Key scopes**  `order:create`
+
+  **Local values**  `idempotency_key`, `external_order_id`
+
+  Use a fresh idempotency key for each logical operation. Reuse it only when retrying the same payload. Check the current state before retrying a payment.
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `manual` |
+  | `external_order_id` | string | Required | Unique per app's manual orders. Identical retries, even with a new header key, return the same order; changed procurement data returns 409. |
+  | `source_platform` | string | Required | Source marketplace; goofish identifies Goofish (Xianyu). Keep channel=manual. The connected Warehouse must accept and return the selected source platform before use. |
+  | `seller_name` | string | Required | Required seller display name; not proof of product ownership. Warehouse must verify genuine seller identity. Leading/trailing whitespace is removed. |
+  | `domestic_shipping_fee` | integer | Required | CNY fen (100 = CNY 1.00). |
+  | `currency` | string | Required | Allowed values include `CNY` |
+  | `monetary_unit` | string | Required | Allowed values include `CNY_minor` |
+  | `language` | string | Example | Language code for translated content. |
+  | `remark` | string | Example | Short note to accompany this operation. |
+  | `items` | array | Required | Review the individual entries in the JSON body before sending. |
+
+  **Success**  `200` Existing order replayed without creating another order · `201` Warehouse order and complete fee snapshot saved
+
+  Response fields include `channel`, `success`, `order_id`, `order_sn`, `external_order_id`, `source_platform`, `seller_name`, `status`, `currency`, `monetary_unit`.
+
+  [API guide](https://hiobuy.com/en/api-docs/order-manual) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/manual
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Idempotency-Key: "{{idempotency_key}}"
+body:
+  type: json
+  content: |-
+    {
+      "channel": "manual",
+      "external_order_id": "{{external_order_id}}",
+      "source_platform": "jd",
+      "seller_name": "Seller A",
+      "domestic_shipping_fee": 800,
+      "currency": "CNY",
+      "monetary_unit": "CNY_minor",
+      "language": "en",
+      "remark": "Please ship together",
+      "items": [
+        {
+          "item_ref": "I001",
+          "product_url": "https://example.com/item1",
+          "product_name": "Wireless Mouse",
+          "specification": "Black",
+          "unit_price": 3500,
+          "quantity": 2,
+          "product_image": null,
+          "remark": ""
+        }
+      ]
+    }
+examples: ./.resources/Create a manual order.resources/examples
+order: 3000

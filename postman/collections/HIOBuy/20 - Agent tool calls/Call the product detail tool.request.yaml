@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Call the product detail tool` in your private environment. Clear it after use.
+
+  Select a tool allowed by your key. The arguments must match its input schema. Review quota and any side effects before changing the tool ID.
+
+  **Key scopes**  `product:detail`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `tool_id` | string | Example | Example: `product.get_detail` |
+  | `arguments` | object | Example | Example: `channel, product_id, language` |
+
+  **Success**  `200` Read the result in data. Keep request_id for support.
+
+  [Agent API and MCP](https://hiobuy.com/en/api-docs/agent-api)
+url: https://api.hiobuy.com/ai/v1/tools/call
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "tool_id": "product.get_detail",
+      "arguments": {
+        "channel": "1688",
+        "product_id": "554456348334",
+        "language": "en"
+      }
+    }
+examples: ./.resources/Call the product detail tool.resources/examples
+order: 1000

@@ -1,0 +1,19 @@
+$kind: collection
+description: Check the App binding first. Keep end users isolated on your backend. Create a conversation, send a message and poll for replies. Close before rating.
+scripts:
+  - type: http:beforeRequest
+    code: |-
+      const allowed = pm.environment.get("HIOBUY_RUN_REQUEST");
+      if (allowed !== pm.info.requestName) {
+        console.warn("Skipped. Set HIOBUY_RUN_REQUEST to the exact request name in your private environment.");
+        pm.execution.skipRequest();
+      } else {
+        const source = JSON.stringify(pm.request.toJSON());
+        const missing = [...source.matchAll(/[{][{]([a-zA-Z0-9_]+)[}][}]/g)].map(m => m[1]).filter(k => !String(pm.environment.get(k) || "").trim());
+        if (missing.length) {
+          console.warn("Missing local environment values", [...new Set(missing)]);
+          pm.execution.skipRequest();
+        }
+      }
+    language: text/javascript
+order: 17000

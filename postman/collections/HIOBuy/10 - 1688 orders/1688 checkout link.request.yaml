@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `1688 checkout link` in your private environment. Clear it after use.
+
+  Advanced native-buyer account API, separate from managed-wallet payment. Uses the configured managed or eligible retained buyer token and native 1688 order IDs, not warehouse procurement IDs. New integrations do not need personal marketplace authorization; personal account setup is only relevant to existing eligible legacy arrangements. Generate a payment link specifically for 1688 KJB (Cross-border Pay) through alibaba.crossBorderPay.url.get, not a general-purpose payment link.
+
+  **Key scopes**  `order:create`
+
+  **Local values**  `order_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `order_ids` | array | Required | Native 1688 buyer order IDs as decimal strings, each <= 9223372036854775807. No JSON numbers or warehouse procurement IDs. Recommend batches of at most 10. |
+
+  **Success**  `200` Cashier link generation result (NOT payment or settlement). A business rejection such as upstream 400_4 returns success=false and pay_url=null. Partial batch refusals are in cant_pay_order_ids. Raw format preserves vendor fields, with unsafe Long integers represented as strings.
+
+  Response fields include `channel`, `payment_method`, `success`, `pay_url`, `cant_pay_order_ids`, `error_code`, `error_message`, `request_id`.
+
+  [API guide](https://hiobuy.com/en/api-docs/order-payment-link) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/1688/payment-link
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "order_ids": [
+        "{{order_id}}"
+      ]
+    }
+examples: ./.resources/1688 checkout link.resources/examples
+order: 5000

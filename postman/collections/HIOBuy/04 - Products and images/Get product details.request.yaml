@@ -1,0 +1,38 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Get product details` in your private environment. Clear it after use.
+
+  Take the item ID from search. Use the returned variant SKU for the matching order line. Do not substitute a display URL for a SKU.
+
+  Identity: pass search `id` back as `id`. Taobao `id`/`mi_id` → upstream `mi_id`; 1688 and Weidian `id`/`product_id` → `offerId`. POIZON `id` or `product_id` maps to `dwSpuId`. Weidian uses `vdian.item.getForBuyer` 1.1. Standard `variants[].attributes[]` includes stable property/value IDs when supplied upstream.
+
+  **Key scopes**  `product:detail`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `taobao`, `1688`, `weidian`, `poizon` |
+  | `product_id` | string | Example | POIZON `dwSpuId`, 1688 or Weidian `offerId`. Taobao legacy `item_id`. Prefer `id` from search. |
+  | `language` | string | Example | Language code for translated content. |
+
+  **Success**  `200` standard: StandardProductDetailResponse; upstream: UpstreamApiResponse with vendor JSON
+
+  Response fields include `product`, `request_id`.
+
+  [API guide](https://hiobuy.com/en/api-docs/product-detail) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/detail
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "product_id": "554456348334",
+      "language": "en"
+    }
+examples: ./.resources/Get product details.resources/examples
+order: 3000

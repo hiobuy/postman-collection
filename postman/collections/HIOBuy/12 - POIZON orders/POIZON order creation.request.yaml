@@ -1,0 +1,51 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `POIZON order creation` in your private environment. Clear it after use.
+
+  Same as `POST /v1/orders/create` with channel=poizon. New developers use HIOBuy Fulfillment (procurement_mode=warehouse). After creation, explicitly pay via POST /v1/orders/pay or POST /v1/orders/poizon/pay. Eligible legacy self-procurement accounts (procurement_mode=self) must supply receiver.email and receiver.district on create. Creation debits the POIZON B2B prepayment balance and completes payment without a separate pay call. POIZON preview and create return 400 SANDBOX_CAPABILITY_UNAVAILABLE in Sandbox. API Units: **0**.
+
+  **Key scopes**  `order:create`
+
+  **Local values**  `idempotency_key`
+
+  Use a fresh idempotency key for each logical operation. Reuse it only when retrying the same payload. Check the current state before retrying a payment.
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `receiver` | object | Required | Replace the sample recipient and address with the intended destination. |
+  | `lines` | array | Required | Use the item ID, variant spec_id and quantity from a single seller. |
+
+  **Success**  `201` standard: unified HIOBuy model; upstream: UpstreamApiResponse with vendor JSON. HIOBuy Fulfillment (warehouse), successful standard create: when order_id is missing, null or blank and order_sn is a non-empty string, order_id equals order_sn. The original order_sn and any existing non-empty order_id are preserved. Upstream-format payloads are unchanged.
+
+  Response fields include `order_id`, `order_sn`.
+
+  [API guide](https://hiobuy.com/en/api-docs/order-create) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/poizon/create
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Idempotency-Key: "{{idempotency_key}}"
+body:
+  type: json
+  content: |-
+    {
+      "receiver": {
+        "name": "Lin",
+        "mobile": "13800000000",
+        "province": "Shanghai",
+        "city": "Shanghai",
+        "address": "88 Example Road"
+      },
+      "lines": [
+        {
+          "id": "81293",
+          "spec_id": "91024",
+          "quantity": 1
+        }
+      ]
+    }
+examples: ./.resources/POIZON order creation.resources/examples
+order: 2000

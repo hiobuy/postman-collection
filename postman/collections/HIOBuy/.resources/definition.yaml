@@ -1,28 +1,37 @@
 $kind: collection
 name: HIOBuy API | Developer Quickstart
 description: |-
-  Explore product sourcing, shipping estimates and AI tool discovery with eight requests to `https://api.hiobuy.com`.
+  Explore **136 requests in 20 folders** covering sourcing, purchasing, warehouse operations, international shipping, supplier conversations, quotations, AI and MCP. Requests target the production API at `https://api.hiobuy.com`.
 
-  ## Make your first request
+  [Request index](https://github.com/hiobuy/postman-collection/blob/main/docs/requests.md) · [API reference](https://hiobuy.com/en/api-docs) · [Developer Portal](https://developers.hiobuy.com) · [Download JSON](https://github.com/hiobuy/postman-collection)
 
-  1. Sign in to the [HIOBuy Developer Portal](https://developers.hiobuy.com) and get a production API key for an approved application. Grant only the scopes you need.
-  2. Fork this collection and create a private Postman environment. Set **HIOBUY_API_KEY** to the raw key as a local, sensitive value. Leave the shared value empty. Select that environment.
-  3. Send **Identify your app and permissions**. Check `app.authorized_channels` and `api_key.scopes` before you try a marketplace or warehouse request.
+  ## First request
 
-  The collection adds the Bearer prefix. Never share a populated environment or save live account responses as public examples. Examples in this collection are illustrative.
+  1. Fork the collection. Create a private Postman environment and select it.
+  2. Add `HIOBUY_API_KEY` as a local sensitive value. Paste your raw production key without the Bearer prefix and leave the shared value empty.
+  3. Send **Identify your app and permissions**. Check `api_key.scopes` and the authorized channels.
+  4. Open **Check daily usage** before using a marketplace.
 
-  ## What runs by default
+  ## Choose a workflow
 
-  The first five requests inspect your app, today's usage and the tools available to your API key. To enable the three optional live requests, set **HIOBUY_RUN_EXAMPLES** to the exact text `true` in the selected environment. They can consume quota. Clear this value after testing. No request places an order, purchases postage or creates a shipment.
+  - **01–02** · Check access and discover Agent API and MCP tools.
+  - **03** · Try a search or shipping quote with `HIOBUY_RUN_EXAMPLES` set to `true`. These calls can consume quota.
+  - **04–08** · Parse a product URL, inspect variants, compare freight and browse marketplace catalogs.
+  - **09–12** · Preview one seller at a time, place an order and track delivery.
+  - **13–15** · Register inbound parcels, create shipments and check your wallet.
+  - **16–20** · Estimate AI credits, contact suppliers, ask for quotes, review tickets or call an Agent tool.
 
-  ## Troubleshooting
+  ## Send one reference request
 
-  - **Skipped** — Check the selected environment and local variable names. Use a current version of Postman that supports `pm.execution.skipRequest()`.
-  - **401** — Check the key and remove any duplicate Bearer prefix.
-  - **403** — Check the app, granted scopes, marketplace authorization and warehouse connection.
-  - **429** — Check usage and rate limits before retrying.
+  Folders 04–20 are skipped by default. Open a request, read its notes and replace the illustrative values. Supply all listed local variables in the selected environment. Set `HIOBUY_RUN_REQUEST` to the exact request name, such as `Get product details`. Send that request individually and clear the variable immediately. Enabling the examples in 03 does not enable these folders.
 
-  [API reference](https://hiobuy.com/en/api-docs) · [GitHub download](https://github.com/hiobuy/postman-collection) · [MCP setup](https://github.com/hiobuy/hiobuy-mcp-server)
+  **Production actions can create orders, spend money, use credits and send messages.** Check the account, destination, quantities, amount and current status before sending. Keep one idempotency key per logical operation when supported. After a timeout, look up the existing transaction before retrying.
+
+  ## Examples and errors
+
+  Open a saved example to inspect a response without credentials. Success excerpts show selected fields. Error examples demonstrate authentication failures. Never publish your environment or live responses. [Errors](https://hiobuy.com/en/api-docs/errors) · [Rate limits](https://hiobuy.com/en/api-docs/rate-limits) · [Webhooks](https://hiobuy.com/en/api-docs/webhooks)
+
+  Production excludes invoice operations, transaction detail, returns and service requests listed as unavailable in the API definition. Refund status is read-only in the public order guide. Support tickets are stored per application and are not automatically forwarded to support staff.
 scripts:
   - type: http:beforeRequest
     code: |-
@@ -33,7 +42,7 @@ scripts:
       }
     language: text/javascript
 auth:
-  - id: 818dd93d-f94d-4c47-b9c3-eca00a426b95
+  - id: 853a1fae-e346-4d92-9a76-fbcffdae5513
     type: bearer
     name: bearer auth
     credentials:

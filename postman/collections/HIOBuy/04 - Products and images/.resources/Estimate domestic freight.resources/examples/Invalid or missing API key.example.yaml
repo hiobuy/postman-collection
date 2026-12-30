@@ -1,0 +1,44 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/products/freight/estimate
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "channel": "1688",
+        "receiver": {
+          "name": "Lin",
+          "mobile": "13800000000",
+          "province": "Shanghai",
+          "city": "Shanghai",
+          "address": "88 Example Road",
+          "district": "Pudong"
+        },
+        "lines": [
+          {
+            "id": "712345678901",
+            "spec_id": "abc123",
+            "quantity": 2
+          }
+        ]
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000

@@ -1,0 +1,56 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Translate product text` in your private environment. Clear it after use.
+
+  Estimate the credit cost first. This operation can spend prepaid credits.
+
+  V1 public AI. Current standard price: 2 Credits per 1,000 billing units; read effective App pricing. Trim each source string, sum JavaScript UTF-16 units (not tokens or grapheme clusters), then ceil(total/1000). A non-empty request costs at least one unit; empty entries are invalid. 1–1000 units=2 Credits, 1001–2000=4, 2001–3000=6 at the V1 standard price. Estimate uses the same inputs. Includes job_id for recovery. Use e-commerce-title for titles and SKU values.
+
+  **Key scopes**  `product:translate`
+
+  **Local values**  `shop_domain`, `idempotency_key`
+
+  Use a fresh idempotency key for each logical operation. Reuse it only when retrying the same payload. Check the current state before retrying a payment.
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `texts` | array | Example | Input strings, in the order you want them translated. |
+  | `source_language` | string | Example | Language of the original text. |
+  | `target_language` | string | Example | Requested output language. |
+  | `scene` | string | Example | Example: `e-commerce-title` |
+
+  **Success**  `200` Translations, Gateway billing character count, durable job ID and remaining credits
+
+  Response fields include `request_id`, `job_id`, `workspace_id`, `shop`, `provider`, `model`, `credits_used`, `credits_balance`, `character_count`, `translations`.
+
+  [API guide](https://hiobuy.com/en/api-docs/commerce-ai) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/ai/text/translate
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+  - key: X-Shop-Domain
+    value: "{{shop_domain}}"
+    description: Billing account domain, not workspace_id or the Portal organization Workspace. Discover this App's prepaid account shop using GET /v1/ai/account with only its API Key, or copy the exact value from this App's HTTP example. Keep it identical on estimates, execution, polling and balance reads. A different domain selects a different account; it does not move the prepaid balance. Existing merchant integrations keep their own store domain.
+  - key: X-Idempotency-Key
+    value: "{{idempotency_key}}"
+    description: Use a stable key for one processing intent. Same key and request replay the durable operation without another provider call or charge; a changed payload returns 409. A new intent needs a new key.
+body:
+  type: json
+  content: |-
+    {
+      "texts": [
+        "夏季纯棉短袖T恤",
+        "白色",
+        "加大码"
+      ],
+      "source_language": "zh",
+      "target_language": "en",
+      "scene": "e-commerce-title"
+    }
+examples: ./.resources/Translate product text.resources/examples
+order: 6000

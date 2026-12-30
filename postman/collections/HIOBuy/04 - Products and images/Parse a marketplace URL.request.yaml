@@ -1,0 +1,34 @@
+$kind: http-request
+description: |-
+  To send this request, set `HIOBUY_RUN_REQUEST` to `Parse a marketplace URL` in your private environment. Clear it after use.
+
+  Returns the same StandardProductDetail as product detail. POIZON accepts poizon.com, poizonresell.com and dewu.com product URLs and official dw4.co short links. Omit channel for automatic detection or explicitly set channel=poizon. Official HTTPS qr.1688.com/s/... share links, Taobao e.tb.cn/h... and m.tb.cn/h... share links, and Weidian k.youshop10.com/... links are supported with automatic channel detection. 1688 app handoffs, official HTTP redirects and the static destination in Taobao share pages are read without executing JavaScript.
+
+  **Key scopes**  `product:parse`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `url` | string | Required | Example: `https://detail.1688.com/offer/554456348334.html` |
+  | `channel` | string | Example | Optional channel override, including explicit poizon. Omit to detect the channel from the product or official short-link host. |
+
+  **Success**  `200` standard: StandardProductDetailResponse; upstream: UpstreamApiResponse with vendor JSON
+
+  Response fields include `product`, `request_id`.
+
+  [API guide](https://hiobuy.com/en/api-docs/product-parse) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/products/parse
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "url": "https://detail.1688.com/offer/554456348334.html",
+      "channel": "1688"
+    }
+examples: ./.resources/Parse a marketplace URL.resources/examples
+order: 2000

@@ -1,0 +1,24 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ai/account
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "request_id": "req_example",
+        "workspace_id": "aiw_example",
+        "shop": "app-0123456789abcdef01234567.ai.hiobuy.invalid",
+        "account_type": "prepaid",
+        "status": "active",
+        "currency": "USD",
+        "credits_balance": 0
+      }
+order: 1000

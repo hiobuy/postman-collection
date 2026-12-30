@@ -1,0 +1,220 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/fulfillment/shipping/quotes
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "destination": {
+          "country_code": "US",
+          "postal_code": "90001"
+        },
+        "weight_kg": 2,
+        "length_cm": 30,
+        "width_cm": 20,
+        "height_cm": 10
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "estimate_type": "DECLARED",
+        "completeness": {
+          "level": "HIGH",
+          "destination": "COMPLETE",
+          "package_dimensions": "COMPLETE",
+          "package_split": "DECLARED",
+          "declared_value": "PROVIDED",
+          "attributes": "DECLARED",
+          "services": "REQUESTED_ONLY"
+        },
+        "warnings": [
+          {
+            "code": "WAREHOUSE_REVIEW_REQUIRED",
+            "message": "Final charges require warehouse measurement, packing and service review.",
+            "affects": [
+              "FINAL_CHARGES"
+            ]
+          }
+        ],
+        "quotes": [
+          {
+            "channel": {
+              "code": "US-SEA",
+              "name": "US Ocean",
+              "description": "General cargo line",
+              "tags": [
+                "GREAT_VALUE"
+              ],
+              "capabilities": {
+                "delivery_methods": [
+                  "DOOR_DELIVERY",
+                  "PICKUP"
+                ]
+              }
+            },
+            "available": true,
+            "quote_status": "COMPLETE",
+            "unavailable_reason": null,
+            "attribute_evaluation": {
+              "status": "SUPPORTED",
+              "declared_attributes": [
+                {
+                  "code": "GENERAL",
+                  "name": "General cargo"
+                }
+              ],
+              "accepted_attributes": [
+                {
+                  "code": "GENERAL",
+                  "name": "General cargo"
+                }
+              ],
+              "unsupported_attributes": []
+            },
+            "matched_region": {
+              "code": "US-WEST",
+              "name": "US West",
+              "match_type": "COUNTRY_REGION"
+            },
+            "packages": [
+              {
+                "reference": "box-1",
+                "weight": {
+                  "value": 2.05,
+                  "unit": "KG"
+                },
+                "dimensions": {
+                  "length": 30,
+                  "width": 20,
+                  "height": 10,
+                  "unit": "CM"
+                },
+                "weights": {
+                  "actual": {
+                    "value": 2.05,
+                    "unit": "KG"
+                  },
+                  "volumetric": {
+                    "value": 1,
+                    "unit": "KG"
+                  },
+                  "chargeable": {
+                    "value": 2.5,
+                    "unit": "KG"
+                  }
+                }
+              }
+            ],
+            "weights": {
+              "actual": {
+                "value": 2.05,
+                "unit": "KG"
+              },
+              "volumetric": {
+                "value": 1,
+                "unit": "KG"
+              },
+              "chargeable": {
+                "value": 2.5,
+                "unit": "KG"
+              }
+            },
+            "billing_quantity": {
+              "value": 2.5,
+              "unit": "KG"
+            },
+            "pricing_selector": {
+              "type": "WEIGHT",
+              "value": 2.5,
+              "unit": "KG",
+              "scope": "SHIPMENT"
+            },
+            "transit_time": {
+              "text": "15-18 business days",
+              "min_business_days": 15,
+              "max_business_days": 18
+            },
+            "charges": {
+              "base_freight": {
+                "amount": 10000,
+                "currency": "CNY"
+              },
+              "channel_services": {
+                "amount": 550,
+                "currency": "CNY",
+                "known_amount": 550,
+                "calculation_status": "CALCULATED",
+                "items": []
+              },
+              "channel_rules": {
+                "amount": 0,
+                "currency": "CNY",
+                "known_amount": 0,
+                "calculation_status": "CALCULATED",
+                "items": [],
+                "aggregation": "SUM_ALL",
+                "cap": null
+              },
+              "outbound_services": {
+                "amount": 800,
+                "currency": "CNY",
+                "known_amount": 800,
+                "calculation_status": "CALCULATED",
+                "items": []
+              },
+              "inbound_services": {
+                "amount": 300,
+                "currency": "CNY",
+                "known_amount": 300,
+                "calculation_status": "CALCULATED",
+                "items": []
+              },
+              "adjustments": {
+                "amount": 0,
+                "currency": "CNY",
+                "known_amount": 0,
+                "calculation_status": "CALCULATED",
+                "items": []
+              }
+            },
+            "display_charges": {
+              "addition": {
+                "amount": 0,
+                "currency": "CNY",
+                "included_in_total": false
+              },
+              "floor": {
+                "amount": 0,
+                "currency": "CNY",
+                "included_in_total": false
+              }
+            },
+            "total": {
+              "amount": 11650,
+              "currency": "CNY"
+            },
+            "known_total": {
+              "amount": 11650,
+              "currency": "CNY"
+            },
+            "warnings": [],
+            "service_adjustment_possible": true
+          }
+        ],
+        "monetary_unit": "CNY_minor",
+        "generated_at": "2026-09-07T08:00:00Z",
+        "request_id": "req_xxx",
+        "disclaimer": "Estimated charges based on declared data."
+      }
+order: 1000

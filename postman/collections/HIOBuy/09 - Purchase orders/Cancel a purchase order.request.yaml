@@ -1,0 +1,43 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Cancel a purchase order` in your private environment. Clear it after use.
+
+  Unified cancel for 1688 `alibaba.trade.cancel`, Taobao `/purchase/order/asyn/cancel`, Weidian `buyer.order.cancel`, and POIZON (warehouse order_id or self customerOrderNo). `channel` and `order_id` are required (`order_id` = Taobao create `order_id`). Weidian accepts `reason` or `cancel_reason` and only allows cancellation of unpaid buyer orders. Taobao cancel is async: `pending: true` means accepted; confirm via purchase query. Manual orders require Idempotency-Key, cancel_reason and standard format; cancellation reuses the original warehouse procurement endpoint and does not imply a refund.
+
+  **Key scopes**  `order:create`
+
+  **Local values**  `idempotency_key`, `order_id`
+
+  Use a fresh idempotency key for each logical operation. Reuse it only when retrying the same payload. Check the current state before retrying a payment.
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `channel` | string | Required | Allowed values include `1688`, `taobao`, `weidian`, `poizon`, `manual` |
+  | `order_id` | string | Required | 1688 tradeID / Taobao purchase_id / Weidian order ID / POIZON customerOrderNo or warehouse order_id |
+  | `cancel_reason` | string | Example | Select a cancellation reason accepted by the channel. |
+
+  **Success**  `200` standard: unified HIOBuy model; upstream: UpstreamApiResponse with vendor JSON
+
+  [API guide](https://hiobuy.com/en/api-docs/order-cancel) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/cancel
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+  - key: Idempotency-Key
+    value: "{{idempotency_key}}"
+    description: Recommended for cancellation. Use a new key for each logical cancellation and reuse it for retries. Same key + same request replays the stored response; different parameters return 409. If the upstream result is uncertain, check order status before taking further action.
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "order_id": "{{order_id}}",
+      "cancel_reason": "buyerCancel"
+    }
+examples: ./.resources/Cancel a purchase order.resources/examples
+order: 10000

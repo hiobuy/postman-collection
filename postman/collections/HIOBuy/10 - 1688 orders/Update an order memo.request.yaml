@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  **Live action.** This can change production data or incur charges. To send this request, set `HIOBUY_RUN_REQUEST` to `Update an order memo` in your private environment. Clear it after use.
+
+  Overwrites previous memo. remark_icon: 1 red, 2 blue, 3 green, 4 yellow.
+
+  **Key scopes**  `order:create`
+
+  **Local values**  `order_id`
+
+  **Request body**
+
+  | Field | Type | Usage | Notes |
+  | --- | --- | --- | --- |
+  | `order_id` | string | Required | Order identifier returned by creation or lookup. |
+  | `memo` | string | Required | Example: `Pack together` |
+  | `remark_icon` | string | Required | Allowed values include `1`, `2`, `3`, `4` |
+
+  **Success**  `200` Memo updated
+
+  [API guide](https://hiobuy.com/en/api-docs/orders) · [OpenAPI definition](https://api.hiobuy.com/openapi.json) · [Error handling](https://hiobuy.com/en/api-docs/errors)
+url: https://api.hiobuy.com/v1/orders/memo
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "order_id": "{{order_id}}",
+      "memo": "Pack together",
+      "remark_icon": "1"
+    }
+examples: ./.resources/Update an order memo.resources/examples
+order: 10000

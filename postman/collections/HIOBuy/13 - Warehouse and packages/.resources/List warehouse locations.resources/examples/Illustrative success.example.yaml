@@ -1,0 +1,55 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/fulfillment/locations?destination_country=US
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: destination_country
+      value: US
+      description: ISO 3166-1 alpha-2, e.g. KR
+    - key: receiving_status
+      value: ""
+      disabled: true
+      description: Optional filter.
+    - key: status
+      value: ""
+      disabled: true
+      description: Optional filter.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "1",
+            "name": "默认仓库",
+            "country": "中国",
+            "province": "",
+            "city": "",
+            "district": "龙岗区",
+            "address": {
+              "recipient": "小海鸥",
+              "phone": "18866886688",
+              "postal_code": "430000",
+              "address_line": "深圳龙岗区"
+            },
+            "supported_destinations": [
+              "US",
+              "ID"
+            ],
+            "recommended": true,
+            "status": "ACTIVE",
+            "receiving_status": "OPEN",
+            "notice": "默认演示仓库地址",
+            "updated_at": "2026-04-22T13:49:32.000Z"
+          }
+        ],
+        "request_id": "req_..."
+      }
+order: 1000

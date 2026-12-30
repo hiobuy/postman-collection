@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/ask/attachments/{{attachment_id}}/content
+  method: GET
+  headers:
+    - key: Accept
+      value: "*/*"
+    - key: Range
+      value: bytes=0-1023
+      disabled: true
+      description: "MP4 only: one bytes=start-end, start-, or -suffix range. Authorization is checked first."
+  queryParams:
+    - key: download
+      value: ""
+      disabled: true
+      description: Optional filter.
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_API_KEY",
+          "message": "Invalid API key.",
+          "request_id": "req_example"
+        }
+      }
+order: 1000
