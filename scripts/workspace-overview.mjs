@@ -24,7 +24,11 @@ async function workspace(method) {
     signal: AbortSignal.timeout(30000),
     body: method === 'PUT' ? JSON.stringify({ workspace: { about, description } }) : undefined,
   });
-  if (!result.ok) throw Error('Postman ' + method + ' returned HTTP ' + result.status);
+  if (!result.ok) {
+    const data = await result.json().catch(() => ({}));
+    const detail = result.status === 400 ? data.error?.message ?? data.detail ?? '' : '';
+    throw Error('Postman ' + method + ' returned HTTP ' + result.status + ' ' + String(detail).replaceAll(key, '***').slice(0, 240));
+  }
   const { workspace } = await result.json();
   assert.ok(workspace.id === id && workspace.name === 'HIOBuy', 'Unexpected workspace');
   return workspace;

@@ -1,4 +1,4 @@
-Connect to 1688, Taobao, Weidian and POIZON through one API. Build product sourcing, purchasing, international shipping and AI-powered commerce integrations.
+Connect to 1688, Taobao, Weidian and POIZON through one API for sourcing, purchasing, international shipping and AI-powered commerce.
 
 # HIOBuy API
 
