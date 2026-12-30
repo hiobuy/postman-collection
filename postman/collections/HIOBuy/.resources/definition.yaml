@@ -1,5 +1,5 @@
 $kind: collection
-name: HIOBuy API | Developer Quickstart
+name: HIOBuy API | Sourcing & Fulfillment
 description: |-
   Explore **136 requests in 20 folders** covering sourcing, purchasing, warehouse operations, international shipping, supplier conversations, quotations, AI and MCP. Requests target the production API at `https://api.hiobuy.com`.
 
