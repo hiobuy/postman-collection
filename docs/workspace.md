@@ -6,7 +6,7 @@ Connect to 1688, Taobao, Weidian and POIZON through one API for sourcing, purcha
 
 HIOBuy connects your applications to Chinese marketplaces and cross-border fulfillment services. Build sourcing platforms, dropshipping applications, procurement systems and AI shopping agents with a unified API.
 
-[Get API Key](https://developers.hiobuy.com) · [API Documentation](https://hiobuy.com/en/api-docs) · [GitHub](https://github.com/hiobuy)
+**[Open Collection](https://www.postman.com/hiobuy-dev/hiobuy/collection/ua2asvu/hiobuy-api-sourcing-fulfillment)** · [Get API Key](https://developers.hiobuy.com) · [API Documentation](https://hiobuy.com/en/api-docs) · [GitHub](https://github.com/hiobuy)
 
 ## What you can build
 
@@ -38,7 +38,7 @@ Explore **136 API requests across 20 folders**, complete with request examples, 
 3. Set `HIOBUY_API_KEY` in a private environment.
 4. Send **Identify your app and permissions** to verify your connection.
 
-[Explore the API Collection](https://www.postman.com/hiobuy-dev/hiobuy/collection/ua2asvu/hiobuy-api-developer-quickstart) · [View all requests](https://github.com/hiobuy/postman-collection/blob/main/docs/requests.md)
+[Explore the API Collection](https://www.postman.com/hiobuy-dev/hiobuy/collection/ua2asvu/hiobuy-api-sourcing-fulfillment) · [View all requests](https://github.com/hiobuy/postman-collection/blob/main/docs/requests.md)
 
 ## Build with AI Agents
 
