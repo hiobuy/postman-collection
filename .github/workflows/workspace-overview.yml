@@ -1,0 +1,21 @@
+name: Publish Postman workspace overview
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  overview:
+    if: github.repository == 'hiobuy/postman-collection' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - name: Update HIOBuy workspace copy and verify
+        env:
+          POSTMAN_API_KEY: ${{ secrets.POSTMAN_API_KEY }}
+        run: node scripts/workspace-overview.mjs
