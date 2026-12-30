@@ -31,10 +31,11 @@ async function workspace(method) {
 }
 
 const current = await workspace('GET');
-assert.equal(current.type, 'public');
+assert.equal(current.visibility, 'public');
 if (current.about !== about || current.description !== description) await workspace('PUT');
 const published = await workspace('GET');
 assert.equal(published.type, current.type);
+assert.equal(published.visibility, current.visibility);
 assert.ok(published.about === about, 'Unexpected workspace summary');
 assert.ok(published.description?.trim() === description, 'Unexpected workspace description');
 console.log('Verified HIOBuy public overview for ' + counts);
