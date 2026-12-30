@@ -22,7 +22,7 @@ description: |-
   - **403** — Check the app, granted scopes, marketplace authorization and warehouse connection.
   - **429** — Check usage and rate limits before retrying.
 
-  [GitHub download](https://github.com/hiobuy/postman-collection) · [MCP setup](https://github.com/hiobuy/hiobuy-mcp-server)
+  [API reference](https://hiobuy.com/en/api-docs) · [GitHub download](https://github.com/hiobuy/postman-collection) · [MCP setup](https://github.com/hiobuy/hiobuy-mcp-server)
 scripts:
   - type: http:beforeRequest
     code: |-

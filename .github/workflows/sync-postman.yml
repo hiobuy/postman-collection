@@ -1,0 +1,43 @@
+name: Sync Postman collection
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - HIOBuy.postman_collection.json
+      - scripts/*postman*.mjs
+      - .github/workflows/sync-postman.yml
+  pull_request:
+    paths:
+      - HIOBuy.postman_collection.json
+      - scripts/*postman*.mjs
+      - .github/workflows/sync-postman.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: postman-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          # Re-running an old job must not roll back the public collection.
+          ref: ${{ github.event_name == 'pull_request' && github.sha || github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Validate collection and test sync
+        run: node --test scripts/sync-postman.test.mjs
+      - name: Publish and verify existing public collection
+        if: github.repository == 'hiobuy/postman-collection' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          POSTMAN_API_KEY: ${{ secrets.POSTMAN_API_KEY }}
+        run: node scripts/sync-postman.mjs
