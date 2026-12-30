@@ -1,0 +1,7 @@
+.env
+.env.*
+*.postman_environment.json
+postman/environments/
+postman/globals/
+.postman/*.local.*
+node_modules/

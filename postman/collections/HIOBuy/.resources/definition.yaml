@@ -1,0 +1,40 @@
+$kind: collection
+name: HIOBuy API | Developer Quickstart
+description: |-
+  Explore product sourcing, shipping estimates and AI tool discovery with eight requests to `https://api.hiobuy.com`.
+
+  ## Make your first request
+
+  1. Sign in to the [HIOBuy Developer Portal](https://developers.hiobuy.com) and get a production API key for an approved application. Grant only the scopes you need.
+  2. Fork this collection and create a private Postman environment. Set **HIOBUY_API_KEY** to the raw key as a local, sensitive value. Leave the shared value empty. Select that environment.
+  3. Send **Identify your app and permissions**. Check `app.authorized_channels` and `api_key.scopes` before you try a marketplace or warehouse request.
+
+  The collection adds the Bearer prefix. Never share a populated environment or save live account responses as public examples. Examples in this collection are illustrative.
+
+  ## What runs by default
+
+  The first five requests inspect your app, today's usage and the tools available to your API key. To enable the three optional live requests, set **HIOBUY_RUN_EXAMPLES** to the exact text `true` in the selected environment. They can consume quota. Clear this value after testing. No request places an order, purchases postage or creates a shipment.
+
+  ## Troubleshooting
+
+  - **Skipped** — Check the selected environment and local variable names. Use a current version of Postman that supports `pm.execution.skipRequest()`.
+  - **401** — Check the key and remove any duplicate Bearer prefix.
+  - **403** — Check the app, granted scopes, marketplace authorization and warehouse connection.
+  - **429** — Check usage and rate limits before retrying.
+
+  [GitHub download](https://github.com/hiobuy/postman-collection) · [MCP setup](https://github.com/hiobuy/hiobuy-mcp-server)
+scripts:
+  - type: http:beforeRequest
+    code: |-
+      const key = pm.environment.get("HIOBUY_API_KEY");
+      if (!key || !key.startsWith("hio_live_") || key !== pm.variables.get("HIOBUY_API_KEY")) {
+        console.warn("Select a private environment and set HIOBUY_API_KEY locally to your raw production API key.");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+auth:
+  - id: 818dd93d-f94d-4c47-b9c3-eca00a426b95
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{HIOBUY_API_KEY}}"

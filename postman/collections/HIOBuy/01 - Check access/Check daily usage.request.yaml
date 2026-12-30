@@ -1,0 +1,18 @@
+$kind: http-request
+description: Read approximate usage across all production keys for this app since midnight UTC. `summary.billable_units` measures weighted API usage and can differ from `summary.total_requests`. Recent requests may take time to appear.
+url: https://api.hiobuy.com/v1/usage/today
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200 and expected response", function () {
+        pm.response.to.have.status(200);
+        const data = pm.response.json();
+        pm.expect(data).to.be.an("object");
+        pm.expect(data.error).to.be.undefined;
+      });
+    language: text/javascript
+examples: ./.resources/Check daily usage.resources/examples
+order: 2000

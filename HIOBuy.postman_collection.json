@@ -1,0 +1,621 @@
+{
+  "info": {
+    "name": "HIOBuy API | Developer Quickstart",
+    "description": "Explore product sourcing, shipping estimates and AI tool discovery with eight requests to `https://api.hiobuy.com`.\n\n## Make your first request\n\n1. Sign in to the [HIOBuy Developer Portal](https://developers.hiobuy.com) and get a production API key for an approved application. Grant only the scopes you need.\n2. Fork this collection and create a private Postman environment. Set **HIOBUY_API_KEY** to the raw key as a local, sensitive value. Leave the shared value empty. Select that environment.\n3. Send **Identify your app and permissions**. Check `app.authorized_channels` and `api_key.scopes` before you try a marketplace or warehouse request.\n\nThe collection adds the Bearer prefix. Never share a populated environment or save live account responses as public examples. Examples in this collection are illustrative.\n\n## What runs by default\n\nThe first five requests inspect your app, today's usage and the tools available to your API key. To enable the three optional live requests, set **HIOBUY_RUN_EXAMPLES** to the exact text `true` in the selected environment. They can consume quota. Clear this value after testing. No request places an order, purchases postage or creates a shipment.\n\n## Troubleshooting\n\n- **Skipped** — Check the selected environment and local variable names. Use a current version of Postman that supports `pm.execution.skipRequest()`.\n- **401** — Check the key and remove any duplicate Bearer prefix.\n- **403** — Check the app, granted scopes, marketplace authorization and warehouse connection.\n- **429** — Check usage and rate limits before retrying.\n\n[GitHub download](https://github.com/hiobuy/postman-collection) · [MCP setup](https://github.com/hiobuy/hiobuy-mcp-server)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{HIOBUY_API_KEY}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const key = pm.environment.get(\"HIOBUY_API_KEY\");",
+          "if (!key || !key.startsWith(\"hio_live_\") || key !== pm.variables.get(\"HIOBUY_API_KEY\")) {",
+          "  console.warn(\"Select a private environment and set HIOBUY_API_KEY locally to your raw production API key.\");",
+          "  pm.execution.skipRequest();",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Check access",
+      "item": [
+        {
+          "name": "Identify your app and permissions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.hiobuy.com/v1/app",
+              "protocol": "https",
+              "host": [
+                "api",
+                "hiobuy",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "app"
+              ]
+            },
+            "description": "Check which application owns the current API key. `app.authorized_channels` reports connected marketplaces. Review `api_key.scopes` before enabling live requests. This lookup requires no extra operation scope."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200 and expected response\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data).to.be.an(\"object\");",
+                  "  pm.expect(data.api_key.environment).to.eql(\"production\");",
+                  "  pm.expect(data.api_key.scopes).to.be.an(\"array\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Illustrative response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.hiobuy.com/v1/app",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "hiobuy",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "app"
+                  ]
+                },
+                "description": "Check which application owns the current API key. `app.authorized_channels` reports connected marketplaces. Review `api_key.scopes` before enabling live requests. This lookup requires no extra operation scope."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"app\": {\n    \"id\": \"app_example\",\n    \"name\": \"Example store\",\n    \"fulfillment_mode\": \"warehouse\",\n    \"procurement_mode\": \"warehouse\",\n    \"authorized_channels\": [\n      \"1688\"\n    ],\n    \"last_used_at\": null\n  },\n  \"api_key\": {\n    \"environment\": \"production\",\n    \"scopes\": [\n      \"product:search\",\n      \"warehouse:read\"\n    ],\n    \"last_used_at\": null\n  },\n  \"request_id\": \"req_example\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Check daily usage",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.hiobuy.com/v1/usage/today",
+              "protocol": "https",
+              "host": [
+                "api",
+                "hiobuy",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "usage",
+                "today"
+              ]
+            },
+            "description": "Read approximate usage across all production keys for this app since midnight UTC. `summary.billable_units` measures weighted API usage and can differ from `summary.total_requests`. Recent requests may take time to appear."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200 and expected response\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data).to.be.an(\"object\");",
+                  "  pm.expect(data.error).to.be.undefined;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Illustrative response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.hiobuy.com/v1/usage/today",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "hiobuy",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "usage",
+                    "today"
+                  ]
+                },
+                "description": "Read approximate usage across all production keys for this app since midnight UTC. `summary.billable_units` measures weighted API usage and can differ from `summary.total_requests`. Recent requests may take time to appear."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"app_id\": \"app_example\",\n  \"environment\": \"production\",\n  \"date\": \"2026-10-18\",\n  \"timezone\": \"UTC\",\n  \"generated_at\": \"2026-10-18T12:00:00.000Z\",\n  \"resets_at\": \"2026-10-19T00:00:00.000Z\",\n  \"approximate\": true,\n  \"summary\": {\n    \"total_requests\": 100,\n    \"success_count\": 95,\n    \"error_count\": 5,\n    \"success_rate\": 0.95,\n    \"error_rate\": 0.05,\n    \"avg_latency_ms\": 2400,\n    \"billable_units\": 140\n  },\n  \"request_id\": \"req_example\"\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Start here. Both calls use zero marketplace quota units. They show metadata for the application associated with the selected API key."
+    },
+    {
+      "name": "02 - Discover Agent API and MCP",
+      "item": [
+        {
+          "name": "List Agent API tools",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.hiobuy.com/ai/v1/tools",
+              "protocol": "https",
+              "host": [
+                "api",
+                "hiobuy",
+                "com"
+              ],
+              "path": [
+                "ai",
+                "v1",
+                "tools"
+              ]
+            },
+            "description": "List tool IDs, descriptions and input schemas. Use this catalog to decide which tools your agent can call. An empty list can indicate missing scopes."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200 and expected response\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data).to.be.an(\"object\");",
+                  "  pm.expect(data.tools).to.be.an(\"array\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Discover MCP capabilities",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, text/event-stream"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "MCP-Protocol-Version",
+                "value": "2026-07-28"
+              },
+              {
+                "key": "Mcp-Method",
+                "value": "server/discover"
+              }
+            ],
+            "url": {
+              "raw": "https://api.hiobuy.com/mcp",
+              "protocol": "https",
+              "host": [
+                "api",
+                "hiobuy",
+                "com"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Discover the server identity, supported versions and capabilities using the stateless MCP revision `2026-07-28`. The `Mcp-Method` header must match the JSON-RPC method. Expect a JSON object or a server-sent event containing JSON.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"server/discover\",\n  \"params\": {\n    \"_meta\": {\n      \"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\",\n      \"io.modelcontextprotocol/clientCapabilities\": {}\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200 and expected response\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const line = pm.response.text().split(/\\r?\\n/).find(s => s.startsWith(\"data:\"));",
+                  "  const data = line ? JSON.parse(line.slice(5)) : pm.response.json();",
+                  "  pm.expect(data.error).to.be.undefined;",
+                  "  pm.expect(data.result.resultType).to.eql(\"complete\");",
+                  "  pm.expect(data.result.supportedVersions).to.include(\"2026-07-28\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Illustrative response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json, text/event-stream"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "MCP-Protocol-Version",
+                    "value": "2026-07-28"
+                  },
+                  {
+                    "key": "Mcp-Method",
+                    "value": "server/discover"
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.hiobuy.com/mcp",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "hiobuy",
+                    "com"
+                  ],
+                  "path": [
+                    "mcp"
+                  ]
+                },
+                "description": "Discover the server identity, supported versions and capabilities using the stateless MCP revision `2026-07-28`. The `Mcp-Method` header must match the JSON-RPC method. Expect a JSON object or a server-sent event containing JSON.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"server/discover\",\n  \"params\": {\n    \"_meta\": {\n      \"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\",\n      \"io.modelcontextprotocol/clientCapabilities\": {}\n    }\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"result\": {\n    \"supportedVersions\": [\n      \"2026-07-28\",\n      \"2025-11-25\",\n      \"2025-06-18\",\n      \"2025-03-26\",\n      \"2024-11-05\"\n    ],\n    \"capabilities\": {\n      \"tools\": {},\n      \"prompts\": {},\n      \"resources\": {}\n    },\n    \"_meta\": {\n      \"io.modelcontextprotocol/serverInfo\": {\n        \"name\": \"hiobuy-agent\",\n        \"version\": \"1.0.0\"\n      }\n    },\n    \"resultType\": \"complete\",\n    \"ttlMs\": 0,\n    \"cacheScope\": \"private\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "List MCP tools",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, text/event-stream"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "MCP-Protocol-Version",
+                "value": "2026-07-28"
+              },
+              {
+                "key": "Mcp-Method",
+                "value": "tools/list"
+              }
+            ],
+            "url": {
+              "raw": "https://api.hiobuy.com/mcp",
+              "protocol": "https",
+              "host": [
+                "api",
+                "hiobuy",
+                "com"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Retrieve the tools visible to your key. Compare `result.tools[].name` with the Agent API tool IDs. This example uses the same per-request metadata as discovery and requires no session.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/list\",\n  \"params\": {\n    \"_meta\": {\n      \"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\",\n      \"io.modelcontextprotocol/clientCapabilities\": {}\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200 and expected response\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const line = pm.response.text().split(/\\r?\\n/).find(s => s.startsWith(\"data:\"));",
+                  "  const data = line ? JSON.parse(line.slice(5)) : pm.response.json();",
+                  "  pm.expect(data.error).to.be.undefined;",
+                  "  pm.expect(data.result.resultType).to.eql(\"complete\");",
+                  "  pm.expect(data.result.tools).to.be.an(\"array\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Compare the HTTP Agent API with the same tools over MCP. These requests inspect the catalog without executing tools. The available tools depend on app configuration and scopes."
+    },
+    {
+      "name": "03 - Optional live examples",
+      "description": "Live, read-only examples. Set `HIOBUY_RUN_EXAMPLES` to `true` in your private environment before sending. These calls can use plan quota. Remove the variable when finished.",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.environment.get(\"HIOBUY_RUN_EXAMPLES\") !== \"true\") {",
+              "  console.warn(\"Live example skipped. Set HIOBUY_RUN_EXAMPLES to true locally to enable.\");",
+              "  pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "name": "Search 1688 for phone cases",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.hiobuy.com/v1/products/search",
+              "protocol": "https",
+              "host": [
+                "api",
+                "hiobuy",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "products",
+                "search"
+              ]
+            },
+            "description": "Search 1688 for five matching products. Requires `product:search` and applicable channel access. Edit `keyword`, `page` and `page_size` to change the results. This live query can consume quota.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"channel\": \"1688\",\n  \"keyword\": \"phone case\",\n  \"page\": 1,\n  \"page_size\": 5,\n  \"language\": \"en\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200 and expected response\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data).to.be.an(\"object\");",
+                  "  pm.expect(data.error).to.be.undefined;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List shipping channels to the US",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.hiobuy.com/v1/fulfillment/shipping/channels?country_code=US",
+              "protocol": "https",
+              "host": [
+                "api",
+                "hiobuy",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "fulfillment",
+                "shipping",
+                "channels"
+              ],
+              "query": [
+                {
+                  "key": "country_code",
+                  "value": "US"
+                }
+              ]
+            },
+            "description": "List the shipping channels for a US destination. Change `country_code` to a two-letter destination code. Requires a connected warehouse and `warehouse:read` or `shipment:create`. Reference rates do not guarantee a final price."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200 and expected response\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data).to.be.an(\"object\");",
+                  "  pm.expect(data.error).to.be.undefined;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Estimate shipping for a 2 kg parcel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.hiobuy.com/v1/fulfillment/shipping/quotes",
+              "protocol": "https",
+              "host": [
+                "api",
+                "hiobuy",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "fulfillment",
+                "shipping",
+                "quotes"
+              ]
+            },
+            "description": "Estimate a 2 kg parcel measuring 30 × 20 × 10 cm for US ZIP code 90001. Requires a connected warehouse and `shipment:create`. Inspect `warnings` and `completeness`. Amounts in `CNY_minor` are hundredths of a yuan. A missing total means the quote is incomplete. Warehouse measurement and review determine the final amount.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"destination\": {\n    \"country_code\": \"US\",\n    \"postal_code\": \"90001\"\n  },\n  \"weight_kg\": 2,\n  \"length_cm\": 30,\n  \"width_cm\": 20,\n  \"height_cm\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200 and expected response\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data).to.be.an(\"object\");",
+                  "  pm.expect(data.error).to.be.undefined;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

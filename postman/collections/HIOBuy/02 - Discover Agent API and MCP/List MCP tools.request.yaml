@@ -1,0 +1,36 @@
+$kind: http-request
+description: Retrieve the tools visible to your key. Compare `result.tools[].name` with the Agent API tool IDs. This example uses the same per-request metadata as discovery and requires no session.
+url: https://api.hiobuy.com/mcp
+method: POST
+headers:
+  Accept: application/json, text/event-stream
+  Content-Type: application/json
+  MCP-Protocol-Version: 2026-07-28
+  Mcp-Method: tools/list
+body:
+  type: json
+  content: |-
+    {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/list",
+      "params": {
+        "_meta": {
+          "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+          "io.modelcontextprotocol/clientCapabilities": {}
+        }
+      }
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200 and expected response", function () {
+        pm.response.to.have.status(200);
+        const line = pm.response.text().split(/\r?\n/).find(s => s.startsWith("data:"));
+        const data = line ? JSON.parse(line.slice(5)) : pm.response.json();
+        pm.expect(data.error).to.be.undefined;
+        pm.expect(data.result.resultType).to.eql("complete");
+        pm.expect(data.result.tools).to.be.an("array");
+      });
+    language: text/javascript
+order: 3000

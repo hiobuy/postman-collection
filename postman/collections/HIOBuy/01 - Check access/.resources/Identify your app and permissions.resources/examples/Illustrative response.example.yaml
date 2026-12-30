@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/v1/app
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "app": {
+          "id": "app_example",
+          "name": "Example store",
+          "fulfillment_mode": "warehouse",
+          "procurement_mode": "warehouse",
+          "authorized_channels": [
+            "1688"
+          ],
+          "last_used_at": null
+        },
+        "api_key": {
+          "environment": "production",
+          "scopes": [
+            "product:search",
+            "warehouse:read"
+          ],
+          "last_used_at": null
+        },
+        "request_id": "req_example"
+      }
+order: 1000

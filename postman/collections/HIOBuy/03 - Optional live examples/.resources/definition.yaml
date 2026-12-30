@@ -1,0 +1,11 @@
+$kind: collection
+description: Live, read-only examples. Set `HIOBUY_RUN_EXAMPLES` to `true` in your private environment before sending. These calls can use plan quota. Remove the variable when finished.
+scripts:
+  - type: http:beforeRequest
+    code: |-
+      if (pm.environment.get("HIOBUY_RUN_EXAMPLES") !== "true") {
+        console.warn("Live example skipped. Set HIOBUY_RUN_EXAMPLES to true locally to enable.");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+order: 3000

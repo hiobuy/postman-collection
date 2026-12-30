@@ -1,0 +1,28 @@
+$kind: http-request
+description: Search 1688 for five matching products. Requires `product:search` and applicable channel access. Edit `keyword`, `page` and `page_size` to change the results. This live query can consume quota.
+url: https://api.hiobuy.com/v1/products/search
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "channel": "1688",
+      "keyword": "phone case",
+      "page": 1,
+      "page_size": 5,
+      "language": "en"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200 and expected response", function () {
+        pm.response.to.have.status(200);
+        const data = pm.response.json();
+        pm.expect(data).to.be.an("object");
+        pm.expect(data.error).to.be.undefined;
+      });
+    language: text/javascript
+order: 1000

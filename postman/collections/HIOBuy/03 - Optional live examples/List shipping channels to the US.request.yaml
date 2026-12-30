@@ -1,0 +1,19 @@
+$kind: http-request
+description: List the shipping channels for a US destination. Change `country_code` to a two-letter destination code. Requires a connected warehouse and `warehouse:read` or `shipment:create`. Reference rates do not guarantee a final price.
+url: https://api.hiobuy.com/v1/fulfillment/shipping/channels?country_code=US
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  country_code: US
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200 and expected response", function () {
+        pm.response.to.have.status(200);
+        const data = pm.response.json();
+        pm.expect(data).to.be.an("object");
+        pm.expect(data.error).to.be.undefined;
+      });
+    language: text/javascript
+order: 2000

@@ -1,0 +1,19 @@
+$kind: http-request
+description: Check which application owns the current API key. `app.authorized_channels` reports connected marketplaces. Review `api_key.scopes` before enabling live requests. This lookup requires no extra operation scope.
+url: https://api.hiobuy.com/v1/app
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200 and expected response", function () {
+        pm.response.to.have.status(200);
+        const data = pm.response.json();
+        pm.expect(data).to.be.an("object");
+        pm.expect(data.api_key.environment).to.eql("production");
+        pm.expect(data.api_key.scopes).to.be.an("array");
+      });
+    language: text/javascript
+examples: ./.resources/Identify your app and permissions.resources/examples
+order: 1000

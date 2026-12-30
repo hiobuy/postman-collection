@@ -1,0 +1,3 @@
+$kind: collection
+description: Start here. Both calls use zero marketplace quota units. They show metadata for the application associated with the selected API key.
+order: 1000

@@ -1,0 +1,3 @@
+$kind: collection
+description: Compare the HTTP Agent API with the same tools over MCP. These requests inspect the catalog without executing tools. The available tools depend on app configuration and scopes.
+order: 2000

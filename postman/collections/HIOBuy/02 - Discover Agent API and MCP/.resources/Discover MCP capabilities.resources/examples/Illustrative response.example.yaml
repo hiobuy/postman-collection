@@ -1,0 +1,59 @@
+$kind: http-example
+request:
+  url: https://api.hiobuy.com/mcp
+  method: POST
+  headers:
+    Accept: application/json, text/event-stream
+    Content-Type: application/json
+    MCP-Protocol-Version: 2026-07-28
+    Mcp-Method: server/discover
+  body:
+    type: json
+    content: |-
+      {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "server/discover",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {}
+          }
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "supportedVersions": [
+            "2026-07-28",
+            "2025-11-25",
+            "2025-06-18",
+            "2025-03-26",
+            "2024-11-05"
+          ],
+          "capabilities": {
+            "tools": {},
+            "prompts": {},
+            "resources": {}
+          },
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "hiobuy-agent",
+              "version": "1.0.0"
+            }
+          },
+          "resultType": "complete",
+          "ttlMs": 0,
+          "cacheScope": "private"
+        }
+      }
+order: 1000

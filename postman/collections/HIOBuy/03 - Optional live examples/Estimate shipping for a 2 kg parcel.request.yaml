@@ -1,0 +1,31 @@
+$kind: http-request
+description: Estimate a 2 kg parcel measuring 30 × 20 × 10 cm for US ZIP code 90001. Requires a connected warehouse and `shipment:create`. Inspect `warnings` and `completeness`. Amounts in `CNY_minor` are hundredths of a yuan. A missing total means the quote is incomplete. Warehouse measurement and review determine the final amount.
+url: https://api.hiobuy.com/v1/fulfillment/shipping/quotes
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "destination": {
+        "country_code": "US",
+        "postal_code": "90001"
+      },
+      "weight_kg": 2,
+      "length_cm": 30,
+      "width_cm": 20,
+      "height_cm": 10
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200 and expected response", function () {
+        pm.response.to.have.status(200);
+        const data = pm.response.json();
+        pm.expect(data).to.be.an("object");
+        pm.expect(data.error).to.be.undefined;
+      });
+    language: text/javascript
+order: 3000
