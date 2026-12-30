@@ -1,6 +1,6 @@
 # HIOBuy API request guide
 
-[Setup and authentication](../README.md) · [Download JSON](../HIOBuy.postman_collection.json)
+[Postman documentation](https://documenter.getpostman.com/view/61121494/2sBYPzXBA8) · [Setup and authentication](../README.md) · [Download JSON](../HIOBuy.postman_collection.json)
 
 All eight requests use `https://api.hiobuy.com`. Postman supplies the Authorization header from the selected environment. The examples below contain no live account data.
 

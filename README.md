@@ -2,7 +2,7 @@
 
 Check your app's permissions, discover AI tools, search 1688 and estimate international shipping in one Postman collection.
 
-[Download the collection](https://raw.githubusercontent.com/hiobuy/postman-collection/main/HIOBuy.postman_collection.json) · [Request guide](docs/requests.md) · [Developer Portal](https://developers.hiobuy.com) · [MCP clients](https://github.com/hiobuy/hiobuy-mcp-server)
+[Postman documentation](https://documenter.getpostman.com/view/61121494/2sBYPzXBA8) · [Download JSON](https://raw.githubusercontent.com/hiobuy/postman-collection/main/HIOBuy.postman_collection.json) · [Request guide](docs/requests.md) · [Developer Portal](https://developers.hiobuy.com) · [MCP clients](https://github.com/hiobuy/hiobuy-mcp-server)
 
 ## First request
 
